@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Local commands for independently maintained Android games."""
+import argparse
+import functools
+import http.server
+import importlib.util
+import re
+import shutil
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+from tools import android
+
+ROOT = Path(__file__).resolve().parent
+
+
+def read_game(directory):
+    with (directory / "game.toml").open("rb") as source:
+        meta = tomllib.load(source)
+    package = meta["android"]
+    if (meta["id"] != directory.name or not re.fullmatch("[a-z][a-z0-9_-]*", meta["id"])
+            or not re.fullmatch(r"[a-z][\w]*(?:\.[a-z][\w]*)+\.dev", package["application_id"], re.ASCII)
+            or not 1 <= package["version_code"] <= 2100000000
+            or not 26 <= package["min_sdk"] <= package["target_sdk"] <= 35
+            or not 1024 <= meta["preview_port"] <= 65535
+            or not meta["title"] or not package["version_name"] or meta["save"]["schema_version"] < 1):
+        raise ValueError(f"请检查 {directory}/game.toml 的游戏标识、版本、端口和开发包配置")
+    return meta
+
+
+def doctor():
+    missing = android.doctor()
+    print("Python", sys.version.split()[0])
+    print("APK 构建", "缺少工具，请执行 python3 tools/bootstrap.py" if missing else "就绪")
+    for path in missing:
+        print("  ", path)
+    node = shutil.which("node")
+    print("逻辑测试", subprocess.check_output([node, "-v"], text=True).strip() if node else "缺少 Node.js")
+    if importlib.util.find_spec("playwright"):
+        from playwright.sync_api import sync_playwright, Error
+        with sync_playwright() as pw:
+            try:
+                with pw.chromium.launch(channel="chrome") as browser:
+                    print("离线测试", "Playwright / Chrome", browser.version)
+                    return bool(missing or not node)
+            except Error:
+                print("请安装 Google Chrome")
+    else:
+        print("请为当前 Python 安装 playwright")
+    return True
+
+
+def check(directory, out, packaged):
+    tests = directory / "tests"
+    subprocess.run(["node", "--test", *sorted(tests.glob("*.test.cjs"))], check=True, cwd=directory)
+    args = [sys.executable, tests / "offline.py", out]
+    if packaged:
+        args.append("--apk")
+    subprocess.run(args, check=True, cwd=directory)
+
+
+def run(directory, port):
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(directory / "assets"))
+    with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
+        print(f"本地试玩 http://127.0.0.1:{port}/  ·  Ctrl+C 结束", flush=True)
+        server.serve_forever()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Android Arcade · 本地离线游戏")
+    commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("list", help="查看游戏目录")
+    commands.add_parser("doctor", help="检查本机测试和构建环境")
+    for name, help_text in [("run", "在本机预览"), ("check", "逻辑和浏览器测试"), ("build", "生成并核验开发 APK")]:
+        cmd = commands.add_parser(name, help=help_text)
+        cmd.add_argument("game")
+        if name == "check":
+            cmd.add_argument("--apk", action="store_true", help="从已构建的 APK 加载游戏资源，在离线浏览器中跑完整局")
+    args = parser.parse_args()
+    if args.command == "doctor":
+        return doctor()
+    games = {p.parent.name: p.parent for p in sorted((ROOT / "games").glob("*/game.toml"))}
+    if args.command == "list":
+        seen_packages, seen_ports = set(), set()
+        for name, directory in games.items():
+            m = read_game(directory)
+            a = m["android"]
+            if a["application_id"] in seen_packages or m["preview_port"] in seen_ports:
+                raise ValueError(f"{name} 与其他游戏的包名或预览端口重复")
+            seen_packages.add(a["application_id"])
+            seen_ports.add(m["preview_port"])
+            print(name, m["title"], m["status"], m["engine"], a["version_name"], a["application_id"], sep="  ")
+        return
+    if args.game not in games:
+        parser.error("游戏不存在，请用 ./arcade list 查看")
+    directory = games[args.game]
+    meta = read_game(directory)
+    if meta["engine"] != "webview":
+        parser.error(f"当前命令不支持 {meta['engine']}")
+    if args.command == "run":
+        return run(directory, meta["preview_port"])
+    out = ROOT / "out" / args.game
+    out.mkdir(parents=True, exist_ok=True)
+    if args.command == "check":
+        check(directory, out, args.apk)
+    else:
+        print(android.build(directory, meta, out))
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        pass
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError, subprocess.CalledProcessError) as error:
+        sys.exit(f"操作失败，{error}")

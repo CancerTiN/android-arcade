@@ -1,0 +1,15 @@
+id = "nightwatch"
+title = "夜巡小队"
+engine = "webview"
+status = "prototype"
+preview_port = 8765
+
+[android]
+application_id = "io.github.cancertin.arcade.nightwatch.dev"
+version_name = "0.1.0"
+version_code = 1
+min_sdk = 26
+target_sdk = 35
+
+[save]
+schema_version = 1

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'">
+<link rel="icon" href="data:,">
+<title>夜巡小队</title>
+<link rel="stylesheet" href="night.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="world" width="360" height="640" aria-label="夜巡小队，拖动移动，自动射击"></canvas>
+  <div id="home">
+    <h1 aria-label="夜巡小队"><canvas id="title" width="296" height="76"></canvas></h1>
+    <div class="english">NIGHTWATCH</div>
+    <div class="homeActions">
+      <button class="gold" id="start">出发夜巡</button>
+      <div id="tip">拖动移动　·　自动射击</div>
+    </div>
+  </div>
+  <section id="hud" hidden>
+    <div class="stats"><span id="hp"></span><span id="timer"></span><span id="kills"></span>
+      <button id="pause" aria-label="暂停"><i></i><i></i></button>
+    </div>
+    <div class="level"><b id="lv"></b><div class="track"><div id="exp"></div></div></div>
+    <div id="boss" hidden>暮林之王<div class="track"><div id="bossHP"></div></div></div>
+    <div id="help">按住并拖动，拾取蓝晶升级</div>
+  </section>
+  <div id="shade" hidden>
+    <section id="panel" role="dialog" aria-labelledby="heading" aria-modal="true">
+      <div id="eyebrow"></div><h2 id="heading"></h2>
+      <div id="summary"></div>
+      <div id="actions"></div>
+    </section>
+  </div>
+  <div id="warning" hidden></div>
+</main>
+<script src="game.js"></script>
+<script src="art.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

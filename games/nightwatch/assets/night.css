@@ -1,0 +1,54 @@
+* { box-sizing:border-box; touch-action:none; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none }
+[hidden] { display:none!important }
+html,body { margin:0; height:100%; overflow:hidden; background:#06111e; color:#fff3ce; font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif }
+body { display:flex; align-items:center; justify-content:center; background:radial-gradient(ellipse at 50% 40%,#133246,#060e19 75%) }
+#stage { position:relative; width:360rem; overflow:hidden; background:#08182b; box-shadow:0 0 80rem #0005; font-size:14rem; line-height:1.4 }
+canvas { display:block; image-rendering:pixelated }
+#world { width:100%; height:100%; cursor:default }
+#home,#hud,#shade { position:absolute; top:0; left:0; right:0; bottom:0; text-align:center }
+#home { display:flex; flex-direction:column; align-items:center; pointer-events:none }
+#home button,#hud button { pointer-events:auto }
+h1 { margin:0; position:absolute; top:10%; width:296rem; height:76rem }
+#title { width:100%; height:100% }
+.english { display:flex; align-items:center; column-gap:9rem; position:absolute; top:calc(10% + 78rem); color:#ffda8c; letter-spacing:4rem; padding-left:4rem; font-size:11rem; font-weight:800; text-shadow:0 2rem #0b1d38 }
+.english:before,.english:after { content:""; width:22rem; height:2rem; background:#e6a553 }
+.homeActions { position:absolute; bottom:7%; width:224rem }
+button { font:inherit; color:inherit; cursor:pointer; border:0; transition:transform .08s; font-weight:bold }
+button:active { transform:translateY(3rem) }
+button:focus-visible { outline:2rem solid #ffffe0; outline-offset:5rem }
+.gold,.dark,.card { display:block; width:100%; border:2rem solid #081522; position:relative;
+  background:#174055; box-shadow:0 3rem 0 #09121d,inset 0 2rem #366877,inset 0 -4rem #102c40;
+  min-height:49rem; font-size:16rem; letter-spacing:2rem; border-radius:5rem }
+.gold { background:#ffbd52; box-shadow:0 3rem 0 #09121d, inset 0 3rem #ffe493, inset 0 -5rem #c96832, inset 3rem 0 #eb9236,inset -3rem 0 #eb9236;
+  font-weight:900; color:#482622; text-shadow:0 1rem #ffdc8a; height:55rem; font-size:19rem; letter-spacing:3rem; padding:0 0 3rem 3rem }
+.gold:before,.gold:after { content:""; display:block; position:absolute; top:calc(50% - 4rem); width:6rem; height:6rem; transform:rotate(45deg); background:#ac5224; left:18rem }
+.gold:after { left:auto; right:18rem }
+#tip { font-size:12rem; letter-spacing:1.5rem; font-weight:600; margin-top:16rem; color:#c9e3d9; text-shadow:0 2rem #03171c }
+#hud { pointer-events:none; text-shadow:0 2rem #03171c; font-variant-numeric:tabular-nums; font-weight:700 }
+.stats { height:44rem; padding:7rem 14rem 0; display:flex; align-items:center; font-size:15rem; justify-content:space-between }
+#timer { position:absolute; left:50%; transform:translateX(-50%); font:700 20rem ui-monospace,monospace }
+#hp { color:#ffe9cc }
+#hp:before { content:"♥"; color:#ff7967; padding-right:5rem; font-size:21rem; vertical-align:-1rem }
+#kills { margin-left:auto; padding-right:14rem; color:#ffe7b0 }
+#kills:before { content:"✦"; color:#ffc367; margin-right:5rem }
+#pause { display:flex; align-items:center; justify-content:center; width:38rem; height:38rem; padding:0; background:transparent; margin-right:-7rem }
+#pause i { display:block; width:4rem; height:15rem; background:#f6eaca; margin:2rem; box-shadow:0 2rem #08202d }
+.level { display:flex; margin:1rem 15rem 0; align-items:center; font-size:11rem; color:#98f2ec }
+.track { flex:1; height:8rem; border:2rem solid #04131e; background:#0d2937; margin-left:8rem }
+.track div { height:100%; background:#47e6d2 }
+#boss { position:absolute; bottom:12rem; left:58rem; width:244rem; color:#ffd9ae; font-size:13rem }
+#boss .track { margin:4rem 0; height:10rem }
+#bossHP { background:#ff7759 }
+#help { position:absolute; bottom:9%; font-size:13rem; width:100%; color:#eeffed }
+#shade { background:#041222b8; display:flex; align-items:center; justify-content:center }
+#panel { width:302rem; background:#0b2536; border:2rem solid #617b75; box-shadow:0 0 0 3rem #041524,0 6rem 0 3rem #051a27,inset 0 0 0 3rem #132f41; border-radius:5rem; padding:24rem 16rem 20rem }
+#eyebrow { color:#75ddd3; font-size:11rem; font-weight:750; letter-spacing:3rem }
+h2 { font-size:26rem; letter-spacing:2rem; margin:6rem 0 10rem; color:#ffe5a5; text-shadow:0 3rem #080f19 }
+#summary { font-size:13rem; line-height:1.9; color:#c7ddd9 }
+#actions { margin-top:18rem }
+#actions button + button { margin-top:11rem }
+.card { text-align:left; padding:13rem 6rem 14rem 62rem; letter-spacing:0; line-height:1.45 }
+.card b { display:block; color:#ffe9b3; font-size:16rem }
+.card small { font-weight:500; font-size:12rem; color:#caf1e9 }
+.card canvas { position:absolute; width:36rem; height:36rem; left:13rem; top:calc(50% - 18rem) }
+#warning { position:absolute; bottom:2rem; width:100%; text-align:center; font-size:11rem; background:#702b28; padding:4rem }
