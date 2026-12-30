@@ -22,6 +22,10 @@ npm ci --prefix games/bellford   # 新检出或更新依赖后执行一次
 
 在 Mac 上可用鼠标操作屏幕按钮，或按方向键、WASD 移动，Esc 暂停。浏览器和 Android 各自存档。《铃渡》支持导出 JSON 文件在两端转移旅程。
 
+## 设计笔记
+
+[12 组自制游戏实测](docs/astra-game-study.md)记录了职业教学、追击提示和支线探索等玩法的对照过程。想看这些设计在《铃渡》里怎么用，可以从[3.2 试玩路线](games/bellford/README.md#32-试玩路线)开始。
+
 ## 构建与检查
 
 目前支持 Apple 芯片的 Mac。预览需要 Python 3.11+。自动准备 Android 工具需要 Python 3.11.4+ 和系统 curl。测试使用 Node.js 20+、Python Playwright 和已安装的 Google Chrome。
