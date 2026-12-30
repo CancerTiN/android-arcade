@@ -1,68 +1,138 @@
-# Android Arcade
+<h1 align="center">
+  <img src="docs/media/arcade.svg" alt="Android Arcade" width="100%">
+</h1>
 
-个人离线 Android 游戏集。每款游戏独立构建、安装、存档和升级。共用命令行工具，游戏代码和资源各自维护。
+<p align="center">
+  <strong>竖屏守一夜，横屏闯雾岭。</strong><br>
+  Android 单机游戏 · 断网可玩 · 独立存档
+</p>
+<p align="center">
+  <a href="#本机试玩">试玩</a>　·　<a href="#装到手机">安装</a>　·　<a href="#设计手记">设计手记</a>　·　<a href="#开发与测试">开发</a>
+</p>
 
-## 先玩一局
+<p align="center">
+  <a href="games/nightwatch/README.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/media/nightwatch.png"><img src="docs/media/nightwatch.webp" width="19.6%" alt="夜巡小队，巡夜人横移躲开暮林之王的扇形弹"></picture></a>&nbsp;<a href="games/bellford/README.md"><img src="docs/media/bellford.webp" width="78.4%" alt="铃渡村的广场和通往东坡花野的木桥"></a>
+  <br>
+  <sub><a href="games/nightwatch/README.md">夜巡小队</a> ／ <a href="games/bellford/README.md">铃渡 · 雾岭归风</a> · 离线浏览器实录</sub>
+</p>
 
-| 游戏 | 玩法 | 本机预览 |
-| --- | --- | --- |
-| [夜巡小队](games/nightwatch/README.md) | 竖屏生存。单指移动，自动射箭，捡蓝晶升级，第 70 秒迎战暮林之王。依据早期试玩版的玩法描述独立开发。 | [8765](http://127.0.0.1:8765/) |
-| [铃渡 · 雾岭归风](games/bellford/README.md) | 横屏 3D 冒险。左手移动，右手战斗，探索八张地图，试用九个职业，或去百戏坊下棋、打台球。由原版源码迁入。 | [8766](http://127.0.0.1:8766/) |
+## 本机试玩
 
-在项目根目录执行对应游戏的命令，然后用 Chrome 打开表里的地址。按 Ctrl+C 关闭预览服务。
+用 Python 3.11+ 和 Chrome 就能玩《夜巡小队》。《铃渡》还需要 Node.js 20+、npm 和 WebGL 2。以下命令都在仓库根目录执行。
+
+<details>
+<summary>第一次来？先把项目克隆到本机</summary>
+
+```sh
+git clone https://github.com/CancerTiN/android-arcade.git
+cd android-arcade
+```
+
+</details>
+
+### [夜巡小队](games/nightwatch/README.md)　<sub>竖屏生存 · 0.1.0 原型</sub>
+
+拖动巡夜人，弓箭会自动射向附近的敌人。沿路捡蓝晶，升级时从三项强化里选一项。**第 70 秒，暮林之王登场。** 它亮出预警线后，留给你一秒钟横移。躲开七发扇形弹，打倒它，天就亮了。
 
 ```sh
 ./arcade run nightwatch
 ```
 
+打开 [127.0.0.1:8765](http://127.0.0.1:8765/)，点「出发夜巡」。按住鼠标拖动，松手停步。
+
+### [铃渡 · 雾岭归风](games/bellford/README.md)　<sub>横屏冒险 · 3.2.0</sub>
+
+村里的风铃失了声。穿过东坡花野，去雾岭古庭挑战守岭兽。沿途有八张地图可探索，九个职业都能先试再转。想歇脚时，替小满找找散落的三封驿信，或去渡口钓鱼。**连钓三尾后，留心第四竿的浮标。**
+
 ```sh
-npm ci --prefix games/bellford   # 新检出或更新依赖后执行一次
+npm ci --prefix games/bellford
 ./arcade run bellford
 ```
 
-在 Mac 上可用鼠标操作屏幕按钮，或按方向键、WASD 移动，Esc 暂停。浏览器和 Android 各自存档。《铃渡》支持导出 JSON 文件在两端转移旅程。
+打开 [127.0.0.1:8766](http://127.0.0.1:8766/)，点「启程」。想先学一招，试试[法师的碎冰练习](games/bellford/README.md#32-试玩路线)。下次启动直接运行第二行，依赖更新后再执行 `npm ci`。
 
-## 设计笔记
+两款游戏都支持 <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 或方向键移动，<kbd>Esc</kbd> 暂停。在终端按 <kbd>Ctrl</kbd> + <kbd>C</kbd> 停止预览。
 
-[12 组自制游戏实测](docs/astra-game-study.md)记录了职业教学、追击提示和支线探索等玩法的对照过程。想看这些设计在《铃渡》里怎么用，可以从[3.2 试玩路线](games/bellford/README.md#32-试玩路线)开始。
+## 装到手机
 
-## 构建与检查
+两款游戏可以同时安装，首次启动就能断网玩。手机需要 **Android 8.0 或更高版本**。《铃渡》还需要 OpenGL ES 3 和支持 WebGL 2 的系统 WebView。
 
-目前支持 Apple 芯片的 Mac。预览需要 Python 3.11+。自动准备 Android 工具需要 Python 3.11.4+ 和系统 curl。测试使用 Node.js 20+、Python Playwright 和已安装的 Google Chrome。
+目前需要自行构建开发版 APK。构建工具支持 Apple 芯片的 Mac，需要 Python 3.11.4+ 和系统自带的 curl。首次准备工具和依赖时需要联网。《铃渡》另需 Node.js 20+ 和 npm。
 
 ```sh
-./arcade list
-./arcade doctor
-./arcade check nightwatch
+python3 tools/bootstrap.py
+
+# 夜巡小队
 ./arcade build nightwatch
-./arcade check nightwatch --apk
-./arcade check bellford
+
+# 铃渡
+npm ci --prefix games/bellford
 ./arcade build bellford
-./arcade check bellford --apk
 ```
 
-| 命令 | 检查内容和输出 |
-| --- | --- |
-| `list` | 读取各游戏的 `game.toml`，列出阶段、引擎、版本和包名，检测包名与预览端口冲突 |
-| `doctor` | 检查本机工具并实际启动一个隔离的无头 Chrome |
-| `check` | 跑各游戏的逻辑测试与离线触控测试，截图写入 `out/<id>/` |
-| `build` | 编译、签名、校验开发包，成功后替换 `out/<id>/<id>-dev.apk` |
-| `check --apk` | 比对 APK 与当前资源，用包内资源在断网 Chrome 运行。《夜巡小队》覆盖首领战和结算，《铃渡》覆盖双指战斗、主线首个任务、职业试用和存档 |
+将生成的 APK 复制到手机，点开安装。两款游戏的桌面名称都带「开发版」。
 
-换机后先安装 Python、Node.js 和 Chrome。缺少测试依赖或 Android 工具时，在项目根目录运行以下命令。首次准备需要联网，游戏运行全程使用本地资源。
+- **夜巡小队**　`out/nightwatch/nightwatch-dev.apk`
+- **铃渡**　`out/bellford/bellford-dev.apk`
+
+**想接着电脑上的进度玩？** 浏览器和手机各自存档。《铃渡》可以从菜单导出 JSON，在另一端的标题页导入。《夜巡小队》会在本机自动保存当前一局。
+
+<details>
+<summary>升级前，怎样保留签名和存档？</summary>
+
+首次构建会为每款游戏生成独立的开发密钥和密码。请备份 `~/.android/android-arcade/<id>/`，换电脑构建时沿用这份密钥。工具缓存 `~/Library/Caches/android-arcade/` 可以重新生成。
+
+安装新版时直接覆盖旧版。遇到签名冲突，保留原应用和数据，先核对开发密钥。卸载或清除应用数据会丢失本机进度。
+
+</details>
+
+## 设计手记
+
+<p align="center">
+  <img src="docs/media/shatter.webp" width="50.64%" alt="法师练习碎冰，演武场记录了 481 点伤害和一次碎冰">&nbsp;<img src="docs/media/flood.webp" width="46.8%" alt="渡口旧影里，小满在洪水淹没栈桥前招呼船上的人">
+</p>
+
+**雪棱和引雷，换个顺序能差多少伤害？** 同一名法师面对四只露团，两招间隔半秒，先冰后雷打出 481 点，先雷后冰只有 403 点。差的 78 点来自碎冰。我们把这组对照做成了演武场里的「练碎冰」。先跟着提示出招，再点「自己试试」，看能否在冰化前的四秒内接上引雷。
+
+**洪水那夜，船上到底有几个人？** 打开「小地图 → 驿信 → 渡口旧影」，按住「摇铃回望」看当年的栈桥，松手回到今天。等你读到船娘的信，再回来数数蓑衣和船票。
+
+[12 组自制游戏实测](docs/astra-game-study.md) · [复测脚本](docs/research/gameplay-probes.mjs) · [职业设计](games/bellford/References.md)
+
+## 开发与测试
+
+每款游戏都有独立的包名、预览端口和存档空间。共用命令入口是 [`arcade`](arcade)，新增游戏和构建流程见[架构说明](docs/architecture.md)。
+
+<details>
+<summary>准备测试环境，检查工具是否就绪</summary>
+
+先装好 Node.js 20+、Google Chrome 和上面的构建工具，再为 Python 安装 Playwright。
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r tools/requirements-test.txt
-python3 tools/bootstrap.py
+./arcade list
 ./arcade doctor
 ```
 
-首次构建在 `~/.android/android-arcade/<id>/` 生成独立开发密钥与密码。要保留升级能力，请一并保管该目录。工具缓存位于 `~/Library/Caches/android-arcade/`，可以通过上述准备命令重建。
+</details>
 
-## 手机上试玩
+<details>
+<summary>跑游戏逻辑、离线触控和包内资源检查</summary>
 
-将构建好的 APK 传到手机，在 Android 的文件管理器中点开安装。若系统提示，请只对这次使用的安装来源临时授权。《夜巡小队》和《铃渡》使用不同包名和签名，可以同时安装。桌面名称带「开发版」。同一游戏后续升级请沿用开发密钥。若系统报告签名冲突，请保留原应用和数据。
+```sh
+./arcade check nightwatch
+./arcade check bellford
 
-具体操作和真机复核项目见[夜巡小队说明](games/nightwatch/README.md)和[铃渡说明](games/bellford/README.md)。项目组织、工具取舍和增加新游戏的方法见[架构说明](docs/architecture.md)。
+# 构建 APK 后再执行
+./arcade check nightwatch --apk
+./arcade check bellford --apk
+```
+
+`check` 运行逻辑测试和离线浏览器测试，截图放在 `out/<id>/`。`--apk` 会先比对包内资源和当前构建，再用 APK 里的页面复测。《夜巡小队》会打到首领战、结算和重开，《铃渡》会检查双指施法、职业试用、驿信、小游戏和存档恢复。
+
+要复现设计手记的战斗对照，在根目录执行 `node docs/research/gameplay-probes.mjs`。脚本只在内存里创建测试角色。
+
+</details>
+
+两款游戏均已通过离线浏览器和 APK 检查。真机触控、后台恢复和覆盖升级还没有实测，具体步骤见[夜巡小队](games/nightwatch/README.md#真机验收)和[铃渡](games/bellford/README.md#在项目根目录构建-android-版)。
