@@ -1,0 +1,323 @@
+/* The world and combat controls share one coordinate space. Keep CSS zoom
+   off here so a drag follows the thumb even on short landscape screens. */
+body.mobile {
+  --u: clamp(.8px, min(.125vw, .258vh), 1.45px);
+  --rim: #f3d290;
+  --shadow: 0 2px 6px #001c2180, inset 0 0 0 2px #123c39a8;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+.mobile button:hover { transform: none; filter: none; }
+.mobile button:active { filter: brightness(1.25); }
+.mobile #hud, .mobile #start { touch-action: none; }
+.mobile #scene { cursor: default; }
+.mobile #start {
+  background: linear-gradient(90deg, #081b20fa, #0b2c2dea 18%, #113332af 34%, transparent 64%),
+    linear-gradient(0deg, #092a2a55, transparent 25%);
+}
+.mobile .cover {
+  zoom: 1;
+  width: 40vw;
+  margin-left: 1.8vw;
+}
+.mobile .cover .crest { width: calc(143 * var(--u)); }
+.mobile .cover h1 {
+  font-size: calc(78 * var(--u));
+  letter-spacing: .1em;
+  line-height: 1.1;
+  padding-left: .1em;
+  margin: .6vh 0 1.6vh;
+}
+.mobile .subtitle { font-size: calc(18 * var(--u)); gap: 12px; }
+.mobile .subtitle:before, .mobile .subtitle:after { width: calc(42 * var(--u)); }
+.mobile .cover p {
+  margin: 4vh 0 6vh;
+  font-size: max(12px, calc(13 * var(--u)));
+  letter-spacing: .1em;
+  white-space: nowrap;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.mobile .cover :is(.primary,.outline) {
+  width: max(194px, calc(228 * var(--u)));
+  min-width: 0;
+  min-height: max(40px, calc(46 * var(--u)));
+  font-size: max(16px, calc(18 * var(--u)));
+  padding: 5px 14px;
+}
+.mobile .cover .primary:before, .mobile .cover .primary:after { margin: 0 10px; }
+.mobile .cover:has(.outline) .crest { width: calc(116 * var(--u)); }
+.mobile .cover:has(.outline) h1 { font-size: calc(70 * var(--u)); }
+.mobile .cover:has(.outline) p { margin: 3.2vh 0 4.5vh; }
+.mobile .cover .outline {
+  min-height: max(38px, calc(41 * var(--u)));
+  font-size: max(14px, calc(15 * var(--u)));
+  margin-top: 2vh;
+}
+.mobile .cover .minor {
+  padding: 7px 12px;
+  margin-top: 1.4vh;
+  font-size: max(13px, calc(14 * var(--u)));
+  min-height: 40px;
+}
+.mobile .cover-buttons span { margin-top: 1.4vh !important; }
+.mobile .signature { display: none; }
+.mobile .corner { width: 9vh; height: 9vh; }
+.mobile .sound { right: 2.5vw; top: 4vh; }
+.mobile #hud :is(#stats,#quest,#mini,#skills,#menu,#trainingNav,#prompt,#boss) { zoom: 1; }
+.mobile #hud :is(#base,#channels,#feed,#careerNav,#dock,#toggle,#styleSwitch,#help,.vials) { display: none; }
+.mobile #stats {
+  top: calc(10 * var(--u)); left: calc(13 * var(--u));
+  padding: 3px calc(12 * var(--u)) 4px 4px;
+  gap: calc(8 * var(--u));
+  border-radius: 50px 9px 9px 50px;
+  background: linear-gradient(105deg, #103638ef, #0a292dd9);
+}
+.mobile .avatar {
+  width: calc(49 * var(--u));
+  height: calc(49 * var(--u));
+  border-color: var(--rim);
+}
+.mobile .avatar i {
+  width: calc(20 * var(--u));
+  font-size: max(10px, calc(12 * var(--u)));
+  line-height: calc(18 * var(--u));
+}
+.mobile .bars { width: calc(128 * var(--u)); }
+.mobile #name {
+  font-size: max(12px, calc(14 * var(--u)));
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mobile #coins { font-size: max(11px, calc(12 * var(--u))); }
+.mobile #coins svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); }
+.mobile #stats .meter, .mobile #stats #energyBar {
+  margin-top: 2px;
+  border-radius: 8px;
+  position: relative;
+  inset: auto;
+  height: max(11px, calc(12 * var(--u)));
+}
+.mobile #stats :is(.meter span,#breath) {
+  font-size: max(10px, calc(10.5 * var(--u)));
+  line-height: max(11px, calc(12 * var(--u)));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mobile #stats .meter.xp { height: 3px; margin-top: 3px; }
+.mobile #quest {
+  top: max(70px, calc(79 * var(--u)));
+  left: calc(16 * var(--u));
+  padding: 5px 22px 5px 9px;
+  max-width: 32vw;
+  white-space: normal;
+  line-height: 1.46;
+  background: linear-gradient(90deg,#0c292deb,#142e29ad 78%,transparent);
+}
+.mobile #quest strong { font-size: max(12px, calc(13.5 * var(--u))); }
+.mobile #quest small { font-size: max(11px, calc(12.5 * var(--u))); }
+.mobile #mini { top: calc(12 * var(--u)); right: calc(15 * var(--u)); }
+.mobile #mini canvas {
+  width: calc(88 * var(--u)); height: calc(88 * var(--u));
+  border: 2px solid var(--rim); outline-width: 1px;
+}
+.mobile #mini b {
+  padding: 3px calc(11 * var(--u));
+  font-size: max(11px, calc(12 * var(--u)));
+  letter-spacing: 1px;
+  margin-top: calc(-11 * var(--u));
+}
+.mobile #shortcuts {
+  right: calc(115 * var(--u)); top: calc(11 * var(--u));
+  display: flex; gap: calc(6 * var(--u));
+}
+.mobile #shortcuts .shortcut {
+  position: static;
+  width: max(40px, calc(46 * var(--u)));
+  height: max(44px, calc(50 * var(--u)));
+  display: flex; flex-direction: column;
+  border-radius: 10px;
+  gap: 1px;
+  border: 1px solid #f6d79f80;
+  background: linear-gradient(155deg, #0c3738ed, #0c272bcd);
+  box-shadow: var(--shadow);
+  color: #fff0ca;
+  text-shadow: 0 1px 2px #0009;
+  font-size: max(11px, calc(12 * var(--u)));
+}
+.mobile .shortcut svg { width: calc(25 * var(--u)); height: calc(25 * var(--u)); }
+.mobile #shortcuts #jobButton.ready { border-color: var(--rim); background: #7d5226ed; }
+.mobile #hud.practice #shortcuts { display: none; }
+.mobile #hud.practice #trainingNav {
+  top: 3vh; padding: 3px 4px 3px 14px;
+  font-size: max(12px,calc(14 * var(--u)));
+}
+.mobile #trainingNav button { min-height: 38px; padding: 5px 12px; }
+.mobile #hud :is(#pad,#skills,#boons,#boss) { pointer-events: none; }
+.mobile #pad {
+  left: calc(42 * var(--u)); bottom: calc(32 * var(--u));
+  width: calc(128 * var(--u)); height: calc(128 * var(--u));
+  border: 1.5px solid #ffedb990;
+  box-shadow: 0 0 0 3px #0d302d63, inset 0 0 0 4px #07393a54, inset 0 0 0 5px #fff6c445;
+  border-radius: 50%;
+  background: radial-gradient(#123b3e25 32%,#0a2f356e 68%);
+  opacity: .86;
+}
+.mobile #pad:before, .mobile #pad:after {
+  content: '';
+  position: absolute; inset: 7%;
+  background: #ffedc3b8;
+  clip-path: polygon(50% 1%, 55% 8%, 50% 6%, 45% 8%, 50% 1%, 50% 99%, 45% 92%, 50% 94%, 55% 92%, 50% 99%);
+}
+.mobile #pad:after { transform: rotate(90deg); }
+.mobile #thumb {
+  position: absolute; inset: 29%; border-radius: 50%;
+  border: 2px solid #f7d392df;
+  background: radial-gradient(circle at 46% 34%, #76aba0e0, #1c5554e8 62%, #143f42);
+  box-shadow: 0 2px 10px #082e30aa, inset 0 0 0 3px #0f454788, inset 0 0 0 4px #ffd39890;
+}
+.mobile #thumb:before {
+  content: '';
+  position: absolute; inset: 39%;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 3px #366964, 0 0 0 4px #e3deab99;
+  background: #fbde9d;
+}
+.mobile #pad.tracking { opacity: 1; border-color: #ffedb9; }
+.mobile #hud #skills {
+  inset: 0; padding: 0; transform: none; display: block;
+  background: none; border: 0; box-shadow: none;
+}
+.mobile #skills .skill {
+  width: calc(55 * var(--u)); height: calc(55 * var(--u));
+  border-radius: 50%;
+  pointer-events: auto;
+  color: #fff0c8;
+  border: 1.5px solid #f3d291;
+  box-shadow: var(--shadow), inset 0 0 0 3px #fcda8860;
+  background: radial-gradient(ellipse at 50% 40%, #397671, #0c3035 80%);
+  touch-action: none;
+}
+.mobile #skills > .skill { position: absolute; }
+.mobile #skills > .skill svg { width: 64%; height: 64%; margin-bottom: 11%; }
+.mobile #skills .skill span {
+  border-radius: inherit;
+  font-size: max(15px, calc(19 * var(--u)));
+  font-variant-numeric: tabular-nums;
+  z-index: 1;
+}
+.mobile #skills .skill kbd, .mobile #skills .special b {
+  position: absolute; left: 50%; bottom: -1px;
+  transform: translateX(-50%);
+  border: none; padding: 1px 5px;
+  font: 500 max(11px, calc(12 * var(--u)))/1.28 system-ui,sans-serif;
+  color: #fff5cf; background: #0e3034e8;
+  text-shadow: 0 1px 2px #091d25;
+  box-shadow: none; border-radius: 8px;
+  white-space: nowrap;
+}
+.mobile #skills [data-action=bolt] {
+  width: calc(82 * var(--u)); height: calc(82 * var(--u));
+  bottom: calc(34 * var(--u)); right: calc(32 * var(--u));
+  background: radial-gradient(circle at 50% 45%, #4da8a5, #105057 65%, #0c343d);
+  border-width: 2px;
+  box-shadow: 0 0 0 3px #0e3c40c9, 0 0 0 4px #f7db918a, 0 4px 12px #001c21aa,
+              inset 0 0 0 3px #174141, inset 0 0 0 4px #fbda86bb;
+}
+.mobile #skills [data-action=bolt] kbd {
+  bottom: 5%; font-size: max(12px, calc(14 * var(--u))); letter-spacing: .1em;
+}
+.mobile #skills [data-action=bloom] { right: calc(117 * var(--u)); bottom: calc(96 * var(--u)); }
+.mobile #skills [data-action=dash] { right: calc(24 * var(--u)); bottom: calc(133 * var(--u)); }
+.mobile #skills [data-action=potion] { right: calc(134 * var(--u)); bottom: calc(23 * var(--u)); }
+.mobile #pot {
+  font-size: max(11px, calc(12 * var(--u))); line-height: 1.45;
+  min-width: 1.6em; border-radius: 12px; background: #873c2e; border: 1px solid #efc980;
+}
+.mobile #abilityBar {
+  position: absolute; right: calc(207 * var(--u)); bottom: calc(18 * var(--u));
+  gap: calc(8 * var(--u)); align-items: center;
+  border: none; padding: 0; margin: 0;
+}
+.mobile #skills #abilityBar .special { min-width: 0; padding: 0 0 12px; }
+.mobile #abilityBar svg { height: 77%; width: 77%; }
+.mobile #abilityBar kbd { display: none; }
+.mobile #skills #abilityBar .page-turn {
+  width: calc(45 * var(--u)); min-width: 39px;
+  height: calc(50 * var(--u)); border-radius: 16px;
+  font-size: max(11px,calc(12 * var(--u))); flex-direction: column; gap: 1px;
+}
+.mobile #skills .page-turn:after { content: '换页'; color: #fff3c9; }
+.mobile #skills #cd-bolt { background: #08212c68; }
+.mobile #skills .skill.pressed {
+  filter: brightness(1.38); transform: scale(.93); transition: none;
+  border-color: #fffce6;
+}
+.mobile #assist {
+  right: calc(98 * var(--u)); bottom: calc(168 * var(--u));
+  min-width: calc(81 * var(--u));
+  min-height: max(36px, calc(38 * var(--u)));
+  padding: 0 calc(13 * var(--u));
+  border-radius: 25px; border: 1px solid #f4db9b98;
+  box-shadow: var(--shadow); color: #ffefc0;
+  background: #0e3033cc;
+  font-size: max(12px, calc(13 * var(--u)));
+}
+.mobile #assist { transition: none; }
+.mobile #assist[aria-pressed=true] { background: #f6d18a; color: #2c291d; font-weight: bold; }
+.mobile #boons {
+  bottom: calc(80 * var(--u)); right: calc(210 * var(--u));
+  color: #fff0aa; font-size: max(12px, calc(13 * var(--u))); text-shadow: 0 1px 4px #000;
+}
+.mobile #boons b:not(:empty) { background: #0d2b2cd6; padding: 3px 7px; margin-left: 4px; border-radius: 6px; }
+.mobile #prompt {
+  bottom: calc(92 * var(--u)); left: 50%;
+  min-height: max(39px,calc(42 * var(--u)));
+  font-size: max(13px, calc(14 * var(--u)));
+  background: #103435ee; border-color: var(--rim);
+}
+.mobile #prompt[data-unit="seal"] {
+  color: #332812;
+  font-weight: 700;
+  background: linear-gradient(#ffefb2,#eab866);
+  border: 2px solid #fff1bf;
+  box-shadow: 0 2px 6px #151c1cd9, inset 0 0 0 2px #bc823e;
+}
+.mobile #prompt[data-unit="seal"]:before { color: #936325; }
+.mobile #prompt:before { content: '◆'; color: #efcf83; font-size: .72em; }
+.mobile #hud .banner, .mobile #boss {
+  top: 2vh; left: 44%; min-width: 0; width: 33vw;
+  padding: 6px 4px; font-size: max(12px, calc(14 * var(--u)));
+}
+.mobile .banner strong { font-size: max(16px, calc(20 * var(--u))); margin-bottom: 2px; }
+.mobile .banner small { font-size: max(11px,calc(13 * var(--u))); }
+.mobile #boss .meter { height: 8px; }
+.mobile #notice {
+  bottom: auto; top: 19vh; width: 38vw;
+  flex-direction: column;
+}
+.mobile #notice div {
+  padding: 5px 12px; font-size: max(12px, calc(13 * var(--u)));
+}
+.mobile #notice div:nth-child(n + 3) { display: none; }
+@media (max-aspect-ratio: 17/10) {
+  .mobile .cover { width: 46vw; }
+  .mobile #hud .banner, .mobile #boss { top: 18vh; left: 50%; }
+  .mobile #quest { max-width: 30vw; }
+}
+
+/* Leave room for the status panel and the four shortcuts at their touch minimum. */
+@media (min-width: 600px) and (min-aspect-ratio: 17/10) {
+  .mobile #boss, .mobile #hud .banner {
+    left: calc(223 * var(--u));
+    right: calc(141 * var(--u) + max(160px, 184 * var(--u)));
+    margin: auto;
+    width: auto;
+    max-width: 35vw;
+    transform: none;
+    top: 2vh;
+    letter-spacing: .04em;
+  }
+}

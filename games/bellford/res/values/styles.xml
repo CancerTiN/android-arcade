@@ -1,0 +1,7 @@
+<resources>
+    <style name="Bellford" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#102F33</item>
+        <item name="android:colorAccent">#FFD777</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

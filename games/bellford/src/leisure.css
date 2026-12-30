@@ -1,0 +1,371 @@
+.panel.lf-leisure {
+  width: min(748px, 95vw);
+  padding: clamp(15px, 3vh, 26px);
+  text-align: left;
+}
+.lf-leisure header,
+.lf-control,
+.lf-control span,
+.lf-control label,
+.lf-list button,
+.lf-score {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lf-leisure header {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+.lf-leisure header h2 {
+  margin: 0;
+  font-size: 24px;
+}
+.lf-leisure .lf-room p {
+  margin: 10px 0 15px;
+  font-size: 14px;
+}
+.lf-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.lf-list button,
+.lf-recipes button {
+  border: 1px solid var(--line);
+  background: linear-gradient(125deg, #375e55, #122e30);
+  border-radius: 9px;
+  padding: 17px;
+  text-align: left;
+  justify-content: start;
+  gap: 16px;
+  white-space: normal;
+}
+.lf-list button:first-child {
+  grid-column: 1/-1;
+  background:
+    radial-gradient(circle at 85% 165%, transparent 88px, #addac931 89px 90px, transparent 91px),
+    linear-gradient(120deg, #256854, #194544);
+}
+.lf-list button:hover,
+.lf-recipes button:hover {
+  border-color: var(--gold);
+}
+.lf-list strong {
+  font-family: var(--song);
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+.lf-list small {
+  display: block;
+}
+.lf-list b,
+.lf-skill {
+  margin-left: auto;
+  padding: 5px 8px;
+  color: var(--jade);
+  background: #65ccb116;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.lf-skill {
+  display: inline-block;
+  margin: 12px 0 0;
+}
+.lf-room canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  cursor: crosshair;
+  touch-action: manipulation;
+  display: block;
+  box-shadow: 0 6px 15px #08201f66;
+}
+.lf-control {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+.lf-control [role='status'],
+.lf-game [role='status'] {
+  color: var(--jade);
+  line-height: 1.8;
+}
+.lf-control [role='status'] {
+  flex-wrap: wrap;
+}
+.lf-leisure .lf-control label {
+  font-size: 14px;
+  margin: 0;
+  color: var(--gold);
+}
+.lf-leisure .lf-control input[type='range'] {
+  width: min(140px, 35vw);
+  padding: 0;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.lf-control .lf-strength {
+  width: 4ch;
+  font-variant-numeric: tabular-nums;
+  justify-content: flex-end;
+}
+.mobile #popup [data-room=billiards] [data-fair=reset-bank] { width: 100% }
+.lf-game {
+  display: grid;
+  grid-template-columns: minmax(270px, min(55vh, 430px)) 1fr;
+  align-items: center;
+  gap: 20px;
+}
+.lf-game button {
+  margin-top: 14px;
+}
+.lf-game aside {
+  line-height: 1.65;
+}
+.lf-felt {
+  background:
+    radial-gradient(circle at 50% 60%, #396e6244, transparent),
+    repeating-linear-gradient(25deg, #102e2c 0 1px, #123332 1px 4px);
+  border-radius: 14px;
+  border: 1px solid #7eb99899;
+  box-shadow:
+    inset 0 0 0 5px #182f2a,
+    inset 0 0 0 6px #cae6c345;
+  padding: 16px 12px;
+  color: var(--jade);
+  text-align: center;
+  font-size: 14px;
+}
+.lf-hand {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin: 9px 0;
+  min-height: 86px;
+}
+.lf-card {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: min(66px, 13vw);
+  height: clamp(86px, 13vh, 102px);
+  background: linear-gradient(155deg, #fdfbe9, #e9d7a6);
+  color: #344f59;
+  box-shadow:
+    inset 0 0 0 3px #fff8ee,
+    inset 0 0 0 4px #a28d5e,
+    1px 4px 6px #04211175;
+  border-radius: 7px;
+}
+.lf-card.lf-back {
+  background: repeating-linear-gradient(45deg, #355c66 0 3px, #295461 3px 6px);
+}
+.lf-card.lf-fire {
+  color: #ad4139;
+}
+.lf-card.lf-herb {
+  color: #4b763f;
+}
+.lf-room .lf-card strong,
+.lf-card b {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  color: inherit;
+  font-weight: 800;
+  font-size: 16px;
+}
+.lf-card b {
+  inset: auto 8px 6px auto;
+  transform: rotate(180deg);
+}
+.lf-score {
+  justify-content: center;
+  color: var(--gold);
+  margin: 13px 0;
+}
+.lf-score::before,
+.lf-score::after {
+  content: '';
+  width: 20%;
+  height: 1px;
+  background: var(--line);
+}
+.lf-land svg {
+  border-radius: 8px;
+  display: block;
+}
+.lf-recipes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.lf-recipes button {
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  text-align: center;
+  padding: 15px 4px;
+}
+.lf-recipes button.selected {
+  box-shadow: inset 0 0 0 1px #ffd58b;
+  background: #396854;
+  color: var(--gold);
+}
+.lf-heat {
+  height: 28px;
+  position: relative;
+  background: linear-gradient(90deg, #74352d, #cb7834, #74352d);
+  border-radius: 6px;
+}
+.lf-heat b {
+  position: absolute;
+  width: 28%;
+  height: 100%;
+  background: #46af92;
+  border-inline: 2px solid var(--jade);
+}
+.lf-heat i {
+  position: absolute;
+  width: 5px;
+  height: 130%;
+  top: -15%;
+  background: #fff4c1;
+  box-shadow: 0 0 8px #ffd963;
+  border-radius: 2px;
+}
+@media (max-width: 620px) {
+  .lf-list,
+  .lf-game {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .lf-list button {
+    padding: 10px 14px;
+  }
+  .lf-game canvas {
+    max-width: 47vh;
+    margin: auto;
+  }
+  .lf-control [role='status'] {
+    font-size: 13px;
+  }
+  .lf-recipes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lf-recipes button {
+    flex-direction: row;
+    padding: 7px;
+    justify-content: center;
+  }
+}
+.lf-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 13px 0 8px;
+  flex-wrap: wrap;
+}
+.lf-progress strong {
+  font-size: 14px;
+}
+.lf-progress span {
+  display: flex;
+  gap: 3px;
+}
+.lf-progress i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #8fbfb488;
+  border-radius: 2px;
+}
+.lf-progress i:nth-child(3n) {
+  border-color: var(--gold);
+}
+.lf-progress .filled {
+  background: var(--jade);
+}
+.lf-progress .filled:nth-child(3n) {
+  background: var(--gold);
+}
+
+/* The river, catch zone and float share the same horizontal scale. */
+.panel.angling { width: min(570px, 94vw) }
+.lf-river .lf-tide {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--jade);
+  line-height: 1.5;
+  gap: 8px;
+  font-size: 14px;
+}
+.lf-tide #current { font-size: 16px }
+.lf-river #fishCount { font-variant-numeric: tabular-nums; color: var(--gold) }
+.lf-water {
+  position: relative;
+  margin-top: 8px;
+  height: clamp(65px, 13vh, 94px);
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  background: linear-gradient(#5d829c, #f5b98b);
+}
+.lf-trout {
+  color: #b6fbec;
+  position: absolute;
+  bottom: 0;
+  width: 12%;
+  height: 31%;
+  left: var(--spot);
+  transform: translateX(-50%);
+  opacity: .75;
+}
+.upstream .lf-water { background: linear-gradient(#9d6a89, #ffc780) }
+.upstream .lf-trout {
+  opacity: 1;
+  color: #ffb655;
+  width: 20%;
+  height: 39%;
+  transform: translateX(-50%) scaleX(-1);
+  filter: drop-shadow(0 0 4px #ffcb61aa);
+}
+.upstream #streak { color: #ffdeaa }
+#popup .angling .lf-river .fishing {
+  height: clamp(26px, 7vh, 34px);
+  margin: 7px 0 10px;
+  border-radius: 0 0 8px 8px;
+  background: repeating-linear-gradient(90deg,#0d272e 0 calc(5% - 1px), #244449 calc(5% - 1px) 5%);
+}
+.lf-river #catchZone {
+  border-radius: 0;
+  background: #429a77;
+  border-inline: 2px solid #9eebae;
+}
+.lf-river #float {
+  width: 6px;
+  transform: translateX(-50%);
+  background: #fff7dd;
+  box-shadow: 0 0 7px #573a1c;
+}
+.lf-river #float::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: -12px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e24f36;
+  border: 2px solid #fff1c7;
+}
+#popup .angling #catchText { margin: 5px 0; min-height: 1.6em }
+#popup .angling .actions { margin-top: 6px }
+@media (max-height: 360px) {
+  .mobile #popup .angling .lf-water { height: 52px; margin-top: 4px }
+  .mobile #popup .angling .lf-river .fishing { margin: 5px 0 }
+}

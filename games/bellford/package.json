@@ -1,0 +1,25 @@
+{
+  "name": "bellford",
+  "private": true,
+  "version": "3.2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "android": "node build.mjs --android",
+    "test": "node --test tests/*.test.js",
+    "playtest": "node tests/journey.mjs",
+    "touch": "node tests/journey.mjs --touch",
+    "sidequests": "node tests/sidequests.mjs",
+    "offline": "npm run build && node tests/offline.mjs",
+    "careers": "node tests/careers.mjs",
+    "fair": "node tests/fair.mjs",
+    "expedition": "node tests/expedition.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.59.1"
+  }
+}

@@ -1,0 +1,480 @@
+/* Landscape dialogs. The title and close target stay put as the contents scroll. */
+.mobile #popup {
+  --gold: #f6d396;
+  --jade: #9fdfc7;
+  --line: #c6a56355;
+  --edge: clamp(6px, 2vh, 20px);
+  --pad: clamp(13px, 2.2vw, 24px);
+  --tap: clamp(38px, 10vh, 46px);
+  --head: clamp(46px, 12vh, 60px);
+  padding: max(var(--edge), env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right))
+           max(var(--edge), env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  background: #03191c88;
+  backdrop-filter: none;
+  touch-action: auto;
+  overscroll-behavior: contain;
+  font-size: clamp(14px, 3.8vh, 16px);
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile #popup .panel {
+  zoom: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 596px);
+  max-height: 100%;
+  padding: 0 var(--pad);
+  overflow: hidden;
+  border: 1px solid #c6a563bd;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at 12% 0%, #2654548a, transparent 56%),
+    linear-gradient(150deg, #153e40fa, #102d32fc 76%);
+  box-shadow: 0 12px 36px #0007, inset 0 0 0 3px #102d32, inset 0 0 0 4px #c6a56330;
+  animation: none;
+}
+.mobile #popup .wide { width: min(100%, 716px) }
+.mobile #popup :is(.panel-body, .lf-room, .academy nav, .academy article, .lesson, .codex aside, .codex article) {
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c6a56370 transparent;
+  touch-action: pan-y;
+}
+.mobile #popup :is(.panel-body, .lf-room) {
+  padding: clamp(6px, 2vh, 16px) 0 clamp(10px, 3vh, 20px);
+}
+.mobile #popup :is(.panel > h2, .lf-leisure header) {
+  flex: none;
+  height: var(--head);
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+  padding: 0;
+}
+.mobile #popup h2 {
+  color: #ffe1a6;
+  font: 700 clamp(18px, 4.8vh, 23px) var(--song);
+  letter-spacing: .09em;
+  gap: 8px;
+}
+.mobile #popup h2 svg { width: 27px; height: 27px }
+.mobile #popup .close {
+  top: 1px;
+  right: 5px;
+  width: var(--head);
+  height: calc(var(--head) - 2px);
+  border: none;
+  font: 300 28px/1 system-ui;
+  color: #f6d396;
+}
+.mobile #popup .close::before {
+  content: '';
+  position: absolute;
+  inset: 15%;
+  border: 1px solid #c6a56375;
+  border-radius: 50%;
+}
+.mobile #popup button { touch-action: manipulation }
+.mobile #popup button:hover { transform: none; filter: none }
+.mobile #popup button:active:not(:disabled) { filter: brightness(1.25); background-color: #477061 }
+.mobile #popup button:disabled { opacity: .48; filter: saturate(.55) }
+.mobile #popup button:focus-visible { outline-offset: -2px }
+.mobile #popup :is(.small, .primary, .outline) {
+  border: 1px solid #c6a56369;
+  border-radius: 6px;
+  font-size: clamp(14px, 3.8vh, 16px);
+  letter-spacing: .03em;
+  color: #f6e6bf;
+  min-height: var(--tap);
+  padding: 5px clamp(10px, 1.7vw, 18px);
+  background: #275355;
+}
+.mobile #popup .primary {
+  background: linear-gradient(#ffe4a6, #e5b76d);
+  color: #3e2c17;
+  border-color: #ffe8ab;
+  box-shadow: inset 0 0 0 2px #f5d995, inset 0 0 0 3px #91683957;
+}
+.mobile #popup .selected {
+  background: linear-gradient(115deg, #326858, #285556);
+  border-color: #eec678;
+}
+.mobile #popup small, .mobile #popup .dim {
+  color: #bdd5cd;
+  font-size: clamp(12px, 3.4vh, 14px);
+  line-height: 1.5;
+}
+.mobile #popup h3 { font-size: 1.1em; margin: 10px 0 5px }
+.mobile #popup p { margin: 6px 0 9px; line-height: 1.58 }
+.mobile #popup .quote { font-size: 1.06em; padding: 8px 12px }
+.mobile #popup .row { padding: 7px 0; gap: 9px }
+.mobile #popup .row > svg { width: 30px; height: 30px }
+.mobile #popup .row > kbd { flex: none; min-width: 6em; text-align: center }
+.mobile #popup .actions { margin-top: 9px; gap: 7px }
+.mobile #popup .actions > button { flex: 1 1 auto; white-space: normal }
+.mobile #popup .grid { gap: 6px }
+.mobile #popup .item { padding: 4px 8px; background: #09292c80; border-color: #c6a5632e }
+.mobile #popup .item svg { width: 24px; height: 24px }
+.mobile #popup .fishing { margin: 16px 0 }
+.mobile #popup [data-action=catch] { min-height: 48px }
+
+/* The two charms and the first action fit together even on a short display. */
+.mobile #popup .panel-body:has(#heroName) {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(5px, 1.9vh, 13px) 12px;
+}
+.mobile #popup #heroName {
+  min-height: var(--tap);
+  margin: 0;
+  padding: 6px 11px;
+  font-size: 16px;
+}
+.mobile #popup .panel-body:has(#heroName) > :is(p, .grid, .actions) {
+  grid-column: 1/-1;
+  margin: 0;
+}
+.mobile #popup .choice {
+  position: relative;
+  text-align: left;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  padding: clamp(8px, 2.5vh, 16px) 10px;
+}
+.mobile #popup .choice svg { grid-row: span 2; width: 34px; height: 34px }
+.mobile #popup .choice small { min-height: 0 }
+.mobile #popup .choice.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 6px;
+  right: 11px;
+  color: #ffe1a6;
+}
+
+/* Each map destination remains a separate touch target alongside the terrain. */
+.mobile #popup .atlas { width: min(100%, 1000px, 130vh + 218px) }
+.mobile #popup .route-map {
+  grid-template-columns: minmax(0, 1fr) max(47%, 296px);
+  gap: clamp(8px, 1.6vw, 18px);
+}
+.mobile #popup #atlas { width: min(100%, 130vh - 172px); height: auto; margin: auto }
+.mobile #popup .route-map aside {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, 1fr);
+  gap: 5px;
+}
+.mobile #popup :is(.stop, .specimen, .job) {
+  min-height: var(--tap);
+  background: #112f32a8;
+  border: 1px solid #c6a56345;
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 14px;
+}
+.mobile #popup .stop span { color: var(--jade); font-size: 12px }
+.mobile #popup .stop small { font-size: 12px; line-height: 1.2; white-space: nowrap }
+.mobile #popup :is(.stop.here, .specimen.picked, .job.current) {
+  border-color: #c6a563;
+  color: #ffe2a4;
+  background: linear-gradient(105deg, #3b6b56, #285251);
+}
+.mobile #popup .atlas .between { gap: 6px; margin-top: 6px }
+.mobile #popup .field-guide { width: min(100%, 824px); height: min(100%, 662px) }
+.mobile #popup :is(.field-guide, .academy-panel) .panel-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: visible;
+}
+.mobile #popup .codex {
+  grid-template-columns: clamp(122px, 19vw, 164px) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 24px);
+  min-height: 0;
+  flex: 1;
+}
+.mobile #popup .codex aside { display: grid; grid-auto-rows: max-content }
+.mobile #popup .codex article { padding-right: 4px }
+.mobile #popup .codex header img { width: clamp(94px, 28vh, 190px) }
+.mobile #popup .codex header h3 { margin: 3px 0; font-size: 1.4em }
+.mobile #popup .codex article :is(p, h3) { margin: 4px 0 }
+.mobile #popup .letter { padding: 6px 0 }
+.mobile #popup .letter:has(> small) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+}
+.mobile #popup .letter:has(> small) .between { display: contents }
+.mobile #popup .letter .between button { grid-column: 2; grid-row: 1/3 }
+@media (max-height: 365px) {
+  .mobile #popup .codex header > div {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 0 12px;
+  }
+  .mobile #popup .codex header h3 { grid-area: 1/1 }
+  .mobile #popup .codex header img { width: 74px }
+  .mobile #popup .codex article :is(p,h3) { margin: 2px 0 }
+  .mobile #popup .codex article .quote { padding: 4px 8px; font-size: 14px }
+  .mobile #popup .codex article .actions { margin-top: 5px }
+}
+
+/* Career changes, trials and saving are always accessible below the scrolling panes. */
+.mobile #popup .academy-panel { width: min(100%, 1010px); height: min(100%, 708px) }
+.mobile #popup .academy {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: clamp(100px, 14vw, 132px) clamp(172px, 28vw, 262px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0 clamp(8px, 1.65vw, 18px);
+  border: none;
+}
+.mobile #popup .academy .rankline {
+  position: absolute;
+  top: calc(-1 * var(--head) - clamp(6px, 2vh, 16px));
+  right: var(--head);
+  height: var(--head);
+  gap: 14px;
+  padding: 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.mobile #popup .academy nav {
+  position: static;
+  align-self: stretch;
+  padding: 0 7px 0 0;
+}
+.mobile #popup .academy nav small { margin: 5px 0 2px 4px; color: var(--jade) }
+.mobile #popup .job { gap: 5px; border-color: transparent; padding: 3px 4px; background: none }
+.mobile #popup .job svg { width: 22px; height: 22px }
+.mobile #popup .academy :is(article, .lesson) { display: block; margin: 0; padding-right: 2px }
+.mobile #popup .career-model { height: clamp(94px, 26vh, 155px); border: none }
+.mobile #popup .career-model img { height: 100%; width: auto; left: 0 }
+.mobile #popup .career-model::before { height: 79%; width: auto; aspect-ratio: 1; left: 7%; top: 10% }
+.mobile #popup .career-model::after { width: 45%; left: 7% }
+.mobile #popup .career-model b {
+  bottom: 45%;
+  right: 7%;
+  font-size: clamp(16px, 2.25vw, 21px);
+  max-width: 42%;
+}
+.mobile #popup .career-model i { bottom: 22%; right: 7% }
+.mobile #popup .academy :is(article p, .community-info) { line-height: 1.5; font-size: 13px }
+.mobile #popup .academy .community-info { padding: 6px 8px }
+.mobile #popup .academy .link { min-height: var(--tap); font-size: 14px }
+.mobile #popup .growth > div { height: calc(var(--tap) + 5px); gap: 4px }
+.mobile #popup .growth header { font-size: 13px; margin-bottom: 2px }
+.mobile #popup .academy button.step { width: var(--tap); height: var(--tap); font-size: 18px }
+.mobile #popup .skill-switch { gap: 8px }
+.mobile #popup .skill-switch button { min-height: var(--tap); padding: 5px; font-size: 14px }
+.mobile #popup .spell-list { grid-template-columns: repeat(auto-fit, minmax(126px,1fr)); gap: 5px }
+.mobile #popup .spell-list button { min-height: 46px; padding: 3px 5px; gap: 4px }
+.mobile #popup .spell-list svg { width: 25px; height: 25px }
+.mobile #popup .spell-list small { font-size: 11px; line-height: 1.3 }
+.mobile #popup .lesson kbd { padding: 0 3px; font-size: 11px }
+.mobile #popup .lesson .description { min-height: 0; padding: 7px 9px; line-height: 1.55 }
+.mobile #popup .description strong { color: var(--career) }
+.mobile #popup .lesson .job-notes { padding: 6px 8px; margin-top: 7px }
+.mobile #popup .assign-box > div { display: grid; grid-template-columns: repeat(auto-fit,minmax(23%,1fr)) }
+.mobile #popup .assign-box button { min-height: var(--tap); padding: 3px; font-size: 13px }
+.mobile #popup .trait-list > div { gap: 6px; padding: 5px 0 }
+.mobile #popup .trait-list :is(button, b, strong) { flex: none }
+.mobile #popup .trait-summary { padding: 1px 0 }
+.mobile #popup .academy footer {
+  grid-column: 2/-1;
+  flex-wrap: nowrap;
+  gap: 7px;
+  margin-top: 5px;
+  padding-top: 5px;
+}
+.mobile #popup .academy footer small { width: auto; line-height: 1.35 }
+.mobile #popup .academy footer button { min-width: 100px }
+@media (max-width: 800px) {
+  .mobile #popup .academy .rankline small { display: none }
+  .mobile #popup .academy .skill-switch small { font-size: 11px }
+  .mobile #popup .academy .lesson { grid-column: 3 }
+  .mobile #popup .assign-box > div { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+
+/* The fair has a separate header, so a player can always return to the hall. */
+.mobile #popup .lf-leisure { width: min(100%, 800px) }
+.mobile #popup .lf-leisure header .small { min-width: 77px; margin: 0 }
+.mobile #popup .lf-leisure header h2 { margin: 0 }
+.mobile #popup .lf-leisure .lf-room p { margin: 3px 0 8px; font-size: inherit }
+.mobile #popup .lf-list {
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 8px;
+}
+.mobile #popup .lf-list button {
+  min-height: clamp(70px, 20vh, 106px);
+  gap: 9px;
+  padding: 9px;
+  border-radius: 7px;
+  background: linear-gradient(130deg, #2b5854, #173b3c);
+}
+.mobile #popup .lf-list button:first-child {
+  grid-area: 1 / 1 / 3 / 2;
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 40% 30%, #397768, #1b4743);
+}
+.mobile #popup .lf-list strong { font-size: 17px }
+.mobile #popup .lf-list svg { width: clamp(36px,5.2vw,56px); height: auto; flex: none }
+.mobile #popup .lf-list button:first-child svg { width: clamp(54px,9vw,78px) }
+.mobile #popup .lf-list b { flex: none; margin: 0; padding: 3px; font-size: 12px }
+.mobile #popup .lf-skill { margin: 0; padding: 4px; font-size: 12px }
+.mobile #popup .lf-room canvas { touch-action: none; max-width: none }
+.mobile #popup .lf-control { margin: 6px 0; gap: 6px }
+.mobile #popup .lf-control > span { gap: 5px }
+.mobile #popup .lf-control [role=status] { line-height: 1.5; font-size: 14px }
+.mobile #popup [data-room=billiards] { width: min(100%, 204vh + 44px, 968px) }
+.mobile #popup :is([data-room=billiards], [data-room=cards]) .lf-room {
+  display: grid;
+  gap: 6px clamp(12px, 2vw, 24px);
+  grid-template-columns: minmax(0, 1fr) clamp(170px, 24vw, 245px);
+  grid-template-rows: 1fr auto auto 1fr;
+  align-items: center;
+}
+.mobile #popup :is(.lf-pool, .lf-felt) {
+  grid-row: 1 / 5;
+  grid-column: 1;
+}
+.mobile #popup :is([data-room=billiards], [data-room=cards]) p {
+  grid-row: 2;
+  margin: 0;
+  line-height: 1.5;
+}
+.mobile #popup :is([data-room=billiards], [data-room=cards]) .lf-control {
+  grid-row: 3;
+  justify-content: center;
+  margin: 0;
+}
+.mobile #popup [data-room=billiards] .lf-control label { width: 100%; gap: 6px; white-space: nowrap }
+.mobile #popup [data-room=billiards] .lf-control input {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  min-height: var(--tap);
+  touch-action: none;
+}
+.mobile #popup [data-room=billiards] .lf-control input::-webkit-slider-thumb { transform: scale(1.4) }
+.mobile #popup [data-room=billiards] .lf-control [role=status] { order: -1; font-weight: 600 }
+.mobile #popup [data-room=billiards] [data-fair=shoot] { flex: 1 }
+.mobile #popup .lf-game {
+  grid-template-columns: min(50%, 100vh - 100px, 430px) minmax(0,1fr);
+  gap: clamp(16px, 4vw, 40px);
+}
+.mobile #popup .lf-game button { margin: 5px 0 }
+.mobile #popup .lf-game aside { max-width: 21em }
+.mobile #popup .lf-felt { padding: clamp(8px, 2vh, 16px); line-height: 1.35 }
+.mobile #popup .lf-score { margin: 6px 0 }
+.mobile #popup .lf-hand { gap: 5px; min-height: 0; margin: 4px 0 }
+.mobile #popup .lf-card { height: clamp(64px, 19vh, 103px); width: clamp(48px, 14vh, 72px) }
+.mobile #popup .lf-card svg { width: 46%; height: auto }
+.mobile #popup .lf-card :is(strong,b) { font-size: 14px; line-height: 1; color: inherit }
+.mobile #popup .lf-card strong { left: 6px }
+.mobile #popup .lf-card b { right: 6px }
+.mobile #popup [data-room=cards] .lf-control > button { flex: 1 }
+.mobile #popup [data-room=cards] .lf-control [role=status] { width: 100% }
+.mobile #popup [data-room=gardener] .lf-room {
+  display: grid;
+  grid-template-columns: 52% minmax(0,1fr);
+  gap: 5px 14px;
+  align-items: center;
+}
+.mobile #popup .lf-land { grid-row: span 2 }
+.mobile #popup [data-room=gardener] .lf-room > :is(p, small, .lf-progress) { grid-column: 1/-1; margin: 0 }
+.mobile #popup [data-room=gardener] .lf-control { margin: 0; gap: 5px }
+.mobile #popup [data-room=gardener] .lf-control :is(strong, .lf-skill) { width: 100% }
+.mobile #popup [data-room=gardener] .lf-control button { flex: 1; padding: 5px }
+.mobile #popup .lf-recipes { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 5px }
+.mobile #popup .lf-recipes button {
+  flex-direction: row;
+  justify-content: center;
+  min-height: calc(var(--tap) + 6px);
+  padding: 4px;
+  gap: 4px;
+}
+.mobile #popup .lf-recipes svg { width: 24px; height: 24px }
+.mobile #popup .lf-progress { margin: 6px 0 2px }
+.mobile #popup .lf-heat { height: 23px }
+.mobile #popup [data-room=artisan] .lf-room {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.mobile #popup [data-room=artisan] .lf-room > * { flex: none }
+.mobile #popup [data-room=artisan] :is(.lf-progress, .lf-skill, .lf-progress + small) { order: 1 }
+.mobile #popup [data-room=artisan] .lf-skill { align-self: flex-start }
+.mobile #popup .lf-forge {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto 104px;
+  gap: 10px;
+  align-items: center;
+}
+.mobile #popup .lf-forge .lf-control { display: contents }
+.mobile #popup .lf-forge [role=status] { color: var(--jade); font-size: 14px }
+.mobile #popup [data-room=billiards] .lf-control:has([data-fair=again]) :is(label, [data-fair=aim]) {
+  display: none;
+}
+@media (max-height: 360px) {
+  .mobile #popup .lf-list button { min-height: 65px }
+  .mobile #popup [data-room=gardener] .lf-room p { font-size: 13px; line-height: 1.45 }
+  .mobile #popup [data-room=artisan] .lf-control { margin: 3px 0 }
+  .mobile #popup [data-room=artisan] .lf-room > p { font-size: 13px }
+  .mobile #popup [data-room=billiards] .lf-skill { display: none }
+  .mobile #popup .lf-game { grid-template-columns: min(50%, 100vh - 80px) minmax(0,1fr) }
+}
+
+/* Inventory / pause share three columns on short screens. */
+.mobile #popup .grid.three { grid-template-columns: repeat(3, 1fr) }
+.mobile #popup .rest .panel-body { display: grid; gap: 6px }
+.mobile #popup .rest :is(p,.actions) { margin: 0 }
+.mobile #popup .rest .panel-body > p:first-child,
+.mobile #popup .bag-page .panel-body > .between {
+  position: absolute;
+  top: 0;
+  right: calc(var(--head) + 10px);
+  line-height: var(--head);
+  max-width: 62%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+.mobile #popup .qualities { display: flex; align-items: center; gap: 6px }
+.mobile #popup .qualities strong { margin-right: auto }
+.mobile #popup .qualities button { min-width: 22% }
+.mobile #popup .qualities .selected::before { content: '✓' }
+.mobile #popup #heroName:focus-visible { outline-offset: -2px }
+
+.mobile #popup .bag-page .panel-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(4, max-content);
+  align-items: center;
+  gap: 0 16px;
+}
+.mobile #popup .bag-page .panel-body > p { grid-area: 1/1; font-size: 13px }
+.mobile #popup .bag-page .panel-body > .grid:not(.three) { grid-area: 2/1 }
+.mobile #popup .bag-page .panel-body > h3:first-of-type { grid-area: 3/1 }
+.mobile #popup .bag-page .panel-body > .three { grid-area: 4/1; grid-template-columns: repeat(2, 1fr) }
+.mobile #popup .bag-page .panel-body > h3:last-of-type { grid-area: 1/2 }
+.mobile #popup .bag-page .panel-body .row { grid-column: 2 }
+.mobile #popup .bag-page .panel-body .actions { grid-column: 1/-1 }
+
+@media (max-height: 365px) {
+  .mobile #popup .bag-page .panel-body > p { margin: 3px 0 }
+  .mobile #popup .bag-page .item { padding: 2px 6px }
+  .mobile #popup .bag-page .item svg { width: 20px; height: 20px }
+  .mobile #popup .bag-page .row { padding: 4px 0 }
+  .mobile #popup .bag-page .grid { gap: 4px }
+  .mobile #popup .bag-page h3 { margin: 4px 0 }
+  .mobile #popup .panel-body:has(.letter) > .quote { margin: 1px 0 5px; padding: 4px 8px; font-size: 14px }
+  .mobile #popup .letter { padding: 3px 0 }
+}

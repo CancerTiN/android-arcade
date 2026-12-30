@@ -1,0 +1,115 @@
+/* Post office and the illustrated crossing. */
+.mail-intro, .mail-choice, .ferry-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mail-intro > p, .mail-choice > div, .ferry-words { flex: 1 }
+.mail-choice small { display: block }
+.mail-panel .mail-note { display: block; border-top: 1px solid var(--line); padding-top: 7px }
+.mail-panel [data-mail] { min-width: 7em }
+#popup .mail-panel [data-mail][aria-pressed=true] {
+  color: #e9ffff;
+  background: #23567a;
+  border-color: #7ed7ff;
+}
+#popup .mail-panel [data-ferry] {
+  color: #ffdf99;
+  border-color: #cfa064;
+  background: linear-gradient(#375458, #203d3d);
+}
+.mail-intro [data-ferry]::before { content: '✦'; color: #ffc45d }
+#popup .panel.ferry-panel { width: min(100%, 994px) }
+.ferry-scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: 7px;
+  border: 1px solid #d3b0718f;
+  width: 100%;
+  aspect-ratio: 3;
+  max-height: calc(100vh - 190px);
+}
+.ferry-scene svg { display: block; width: 100%; height: 100% }
+.era-label {
+  position: absolute;
+  left: 14px;
+  top: 11px;
+  border-radius: 4px;
+  background: #122e37cf;
+  color: #ffdf9d;
+  padding: 5px 10px;
+  font: bold 16px var(--song);
+  letter-spacing: .12em;
+}
+.ferry-row { margin-top: 12px }
+.ferry-words div { font: bold 18px/1.6 var(--song); color: #ffebc3 }
+.ferry-row button { min-width: 7em; min-height: 44px }
+#popup .ferry-row button[data-era] { touch-action: none; transform: none; -webkit-touch-callout: none }
+.mobile #popup .ferry-panel .panel-body { padding: 8px 0 10px }
+.mobile #popup .panel.ferry-panel { max-width: max(540px, calc((100vh - 148px) * 3.45 + 2 * var(--pad))) }
+.mobile #popup .ferry-scene { max-height: calc(100vh - 148px) }
+@media (min-height: 300px) {
+  .mobile #popup .mail-panel .panel-body {
+    display: flex;
+    flex-direction: column;
+    padding-block: 4px 8px;
+  }
+  .mobile #popup .mail-list {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    touch-action: pan-y;
+  }
+  .mobile #popup .mail-panel :is(.mail-intro, .mail-note, .actions) { flex: none }
+  .mobile #popup .mail-panel .actions { margin-top: 5px }
+}
+.mobile #popup .mail-intro p { margin: 4px 0 7px; font-size: clamp(14px, 3.8vh, 16px) }
+.mobile #popup .mail-panel .mail-choice { padding: 4px 0 }
+.mobile .ferry-words div { font-size: clamp(14px, 4.2vh, 18px); line-height: 1.44 }
+.mobile .ferry-row { min-height: 50px; margin-top: 8px; gap: 8px }
+.mobile #popup .ferry-row button { min-height: 44px; min-width: 6.6em }
+.mobile #popup .mail-panel .mail-note { padding-top: 4px }
+@media (max-height: 375px) {
+  .mobile #popup .mail-panel .mail-choice { padding: 2px 0 }
+  .mobile #popup .mail-intro p { margin: 1px 0 5px; padding: 4px 8px; font-size: 14px }
+  .mobile .era-label { font-size: 13px; top: 7px; left: 8px }
+}
+
+.ferry-scene {
+  --zenith: #367d91;
+  --haze: #ffd497;
+  --sunset: #ffbf70;
+  --far: #c88062;
+  --middle: #945966;
+  --ridge: #3c424d;
+  --shore: #53787c;
+  --deep: #14393f;
+  --glimmer: #fff9b6;
+}
+.rainy .ferry-scene {
+  --zenith: #0d2649;
+  --haze: #6685a2;
+  --sunset: #81abbe;
+  --far: #506585;
+  --middle: #364667;
+  --ridge: #122942;
+  --shore: #29516e;
+  --deep: #092738;
+  --glimmer: #9ecbde;
+}
+.ferry-scene :is(.today,.yesterday) { transition: opacity .38s }
+.ferry-scene .yesterday, .rainy .ferry-scene .today { opacity: 0 }
+.rainy .ferry-scene .yesterday { opacity: 1 }
+.ferry-scene .ferry-craft { transition: transform .72s ease-out }
+.rainy .ferry-scene .ferry-craft { transform: translate(70px,-25px) }
+@media (prefers-reduced-motion: no-preference) {
+  .rainy .ferry-rain { animation: ferry-rain .35s linear infinite }
+  @keyframes ferry-rain { to { transform: translate(-64px,57px) } }
+  .ferry-scene .reflections { animation: ferry-ripple 3s ease-in-out infinite alternate }
+  @keyframes ferry-ripple { to { transform: translateX(13px); opacity: .64 } }
+  .ferry-scene stop { transition: stop-color .4s }
+  .ferry-scene path { transition: fill .4s }
+  .ferry-chime { transform-origin: 217px 47px; animation: chime-breeze 2.6s ease-in-out infinite alternate }
+  @keyframes chime-breeze { from { rotate: -4deg } to { rotate: 4deg } }
+}

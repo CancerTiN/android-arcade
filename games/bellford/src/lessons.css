@@ -1,0 +1,69 @@
+/* Keep the top strip a stable size through the countdown and the last hit. */
+#hud.practice #trainingNav.guided {
+  gap: 8px;
+  border: 1px solid #97dbd1a6;
+  padding: 7px 8px 7px 16px;
+  background: linear-gradient(104deg,#0d343cec,#102925f5);
+}
+#trainingNav.guided .practice-record {
+  position: relative;
+  width: 15em;
+  padding: 0 4px 4px 0;
+}
+#cue {
+  display: block;
+  font-size: 1.03em;
+  color: #c8f3ff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+}
+#trainingNav.guided #score {
+  display: block;
+  font-size: max(.84em,12px);
+  line-height: 1.5;
+  color: #d7e6d5;
+}
+#iceClock {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 96%;
+  height: 3px;
+  border-radius: 2px;
+  transform-origin: left;
+  background: linear-gradient(90deg, #8ee4ff, #f6fdfa);
+}
+#trainingNav #retry {
+  min-width: 6em;
+  color: #defff6;
+  background: #225753;
+  border-color: #87c8bba6;
+}
+#trainingNav.succeeded #cue { color: var(--gold) }
+#trainingNav.succeeded #retry {
+  color: #422903;
+  font-weight: bold;
+  background: linear-gradient(#ffe5a3,#ebbd67);
+}
+#hud.practice #skills #abilityBar .next-cast {
+  border-color: #fffbe0;
+  box-shadow: 0 0 0 3px #67e3ec, 0 0 15px 2px #61dfedb8, inset 0 0 7px #9af8ff;
+}
+#abilityBar .next-cast:before {
+  content: '';
+  position: absolute;
+  top: -17px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 9px;
+  background: #c1fbff;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+}
+.mobile #hud.practice #trainingNav.guided { font-size: max(13px,calc(14 * var(--u))) }
+.mobile #trainingNav.guided button { min-height: 42px; font-size: 13px }
+@media (max-width: 740px) {
+  .mobile #popup .academy footer button { padding: 5px 9px; min-width: 78px; font-size: 13px }
+  .mobile #hud.practice #trainingNav { gap: 6px; padding: 4px 6px 4px 10px }
+}

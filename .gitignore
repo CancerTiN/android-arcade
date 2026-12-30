@@ -19,3 +19,6 @@ local.properties
 *.pem
 *.key
 *.pfx
+node_modules/
+games/*/dist/
+games/bellford/assets/

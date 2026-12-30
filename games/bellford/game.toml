@@ -1,0 +1,16 @@
+id = "bellford"
+title = "铃渡 · 雾岭归风"
+engine = "webview"
+status = "playable"
+preview_port = 8766
+asset_build = "npm"
+
+[android]
+application_id = "io.github.cancertin.arcade.bellford.dev"
+version_name = "3.2.0"
+version_code = 2
+min_sdk = 26
+target_sdk = 35
+
+[save]
+schema_version = 3

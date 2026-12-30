@@ -1,0 +1,107 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { Game, fresh, toSave } from '../src/game.js'
+import { iceLesson, trainingGround } from '../src/training.js'
+import { bindSkill } from '../src/professions.js'
+
+const world = new Game()
+const practice = (mode = 'drill', p = fresh()) => trainingGround(world.nav, () => {}, p, 'mage', null, mode)
+function frames(g, count) {
+  for (let i = 0; i < count; ++i) g.step(1 / 60)
+}
+
+test('碎冰课按实际命中结算，独立试招不提示，重练不改旅程', () => {
+  const hero = fresh('小渡')
+  const before = JSON.stringify(toSave(hero).hero)
+  const g = practice('drill', hero)
+  assert.equal(iceLesson(g).hint, 'ice')
+  assert.ok(g.cast('ice'))
+  assert.equal(g.training.damage, 75)
+  assert.equal(iceLesson(g).clock, 1)
+  assert.equal(iceLesson(g).hint, null)
+  frames(g, 30)
+  assert.equal(iceLesson(g).hint, 'spark')
+  assert.ok(g.cast('spark'))
+  frames(g, 60)
+  assert.equal(g.training.damage, 481)
+  assert.equal(g.training.shatters, 1)
+  assert.equal(g.training.lastHit, 160)
+  assert.ok(iceLesson(g).done)
+  const solo = practice('solo', hero)
+  assert.equal(solo.training.damage, 0)
+  assert.equal(iceLesson(solo).hint, undefined)
+  solo.cast('ice')
+  solo.queued = 'spark'
+  assert.equal(iceLesson(solo).clock, undefined)
+  frames(solo, 65)
+  assert.equal(solo.training.damage, 481)
+  assert.match(iceLesson(solo).text, /独立完成/)
+  assert.equal(JSON.stringify(toSave(hero).hero), before)
+  assert.equal(iceLesson(practice('')), null)
+  assert.equal(iceLesson(world), null)
+})
+
+test('反序、过期和没有命中的雷法都不算完成', () => {
+  const reverse = practice()
+  reverse.cast('spark')
+  frames(reverse, 30)
+  assert.match(iceLesson(reverse).text, /先用雪棱/)
+  reverse.cast('ice')
+  frames(reverse, 30)
+  assert.equal(reverse.training.damage, 403)
+  assert.equal(reverse.training.shatters, 0)
+  assert.match(iceLesson(reverse).text, /冷却/)
+  const g = practice()
+  g.cast('ice')
+  frames(g, 270)
+  assert.match(iceLesson(g).text, /冰已化/)
+  g.cast('spark')
+  frames(g, 60)
+  assert.equal(g.training.damage, 403)
+  assert.equal(g.training.shatters, 0)
+  const far = practice()
+  far.cast('ice')
+  frames(far, 30)
+  far.p.z -= 9
+  assert.equal(iceLesson(far).hint, undefined)
+  assert.match(iceLesson(far).text, /走近/)
+  assert.equal(far.cast('spark'), false)
+  assert.equal(far.training.shatters, 0)
+})
+
+test('换页和调换技能位置后按技能本身提示，冷却或灵息不足时不亮', () => {
+  const p = fresh()
+  bindSkill(p, 'floe', 0)
+  bindSkill(p, 'spark', 1)
+  const g = practice('drill', p)
+  assert.equal(iceLesson(g).hint, 'cycle')
+  g.cycleBar()
+  assert.ok(g.bar.includes('ice'))
+  assert.equal(iceLesson(g).hint, 'ice')
+  assert.ok(g.cast('ice'))
+  frames(g, 20)
+  assert.equal(iceLesson(g).hint, 'cycle')
+  g.cycleBar()
+  g.cycleBar()
+  assert.equal(g.bar[1], 'spark')
+  g.mana = 0
+  assert.equal(iceLesson(g).hint, undefined)
+  frames(g, 1)
+  assert.equal(iceLesson(g).hint, 'spark')
+  g.cast('spark')
+  assert.ok(iceLesson(g).done)
+})
+
+test('引雷跳到另一只冰结目标时才记碎冰，独立结算第二跳', () => {
+  const g = practice()
+  g.cast('ice')
+  frames(g, 25)
+  g.target = g.enemies[1]
+  g.cast('spark')
+  assert.equal(g.training.shatters, 0)
+  frames(g, 12)
+  assert.equal(g.training.shatters, 1)
+  assert.equal(g.training.lastHit, 160)
+  frames(g, 35)
+  assert.equal(g.training.shatters, 1)
+})

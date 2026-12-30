@@ -4,13 +4,23 @@
 
 ## 先玩一局
 
-目前有一款游戏，[《夜巡小队》](games/nightwatch/README.md)。竖屏单指移动，自动射箭，拾取蓝晶后选择强化，第 70 秒迎战暮林之王。这个版本依据早期试玩版的玩法描述独立开发，原试玩包和源码没有导入。
+| 游戏 | 玩法 | 本机预览 |
+| --- | --- | --- |
+| [夜巡小队](games/nightwatch/README.md) | 竖屏生存。单指移动，自动射箭，捡蓝晶升级，第 70 秒迎战暮林之王。依据早期试玩版的玩法描述独立开发。 | [8765](http://127.0.0.1:8765/) |
+| [铃渡 · 雾岭归风](games/bellford/README.md) | 横屏 3D 冒险。左手移动，右手战斗，探索八张地图，试用九个职业，或去百戏坊下棋、打台球。由原版源码迁入。 | [8766](http://127.0.0.1:8766/) |
+
+在项目根目录执行对应游戏的命令，然后用 Chrome 打开表里的地址。按 Ctrl+C 关闭预览服务。
 
 ```sh
 ./arcade run nightwatch
 ```
 
-在 Mac 上打开 [本机试玩页](http://127.0.0.1:8765/)，用鼠标拖动，或按方向键、WASD 移动，Esc 暂停。按 Ctrl+C 关闭预览服务。浏览器和 Android 分开存档。
+```sh
+npm ci --prefix games/bellford   # 新检出或更新依赖后执行一次
+./arcade run bellford
+```
+
+在 Mac 上可用鼠标操作屏幕按钮，或按方向键、WASD 移动，Esc 暂停。浏览器和 Android 各自存档。《铃渡》支持导出 JSON 文件在两端转移旅程。
 
 ## 构建与检查
 
@@ -22,15 +32,18 @@
 ./arcade check nightwatch
 ./arcade build nightwatch
 ./arcade check nightwatch --apk
+./arcade check bellford
+./arcade build bellford
+./arcade check bellford --apk
 ```
 
 | 命令 | 检查内容和输出 |
 | --- | --- |
 | `list` | 读取各游戏的 `game.toml`，列出阶段、引擎、版本和包名，检测包名与预览端口冲突 |
 | `doctor` | 检查本机工具并实际启动一个隔离的无头 Chrome |
-| `check` | 跑逻辑测试、批量模拟与离线触控测试，截图写入 `out/<id>/` |
-| `build` | 编译、签名、校验开发包，成功后替换 `out/nightwatch/nightwatch-dev.apk` |
-| `check --apk` | 比对 APK 与当前资源，从 APK 读取页面、样式和脚本，在离线 Chrome 中跑到 Boss 战、结算和重新开局 |
+| `check` | 跑各游戏的逻辑测试与离线触控测试，截图写入 `out/<id>/` |
+| `build` | 编译、签名、校验开发包，成功后替换 `out/<id>/<id>-dev.apk` |
+| `check --apk` | 比对 APK 与当前资源，用包内资源在断网 Chrome 运行。《夜巡小队》覆盖首领战和结算，《铃渡》覆盖双指战斗、主线首个任务、职业试用和存档 |
 
 换机后先安装 Python、Node.js 和 Chrome。缺少测试依赖或 Android 工具时，在项目根目录运行以下命令。首次准备需要联网，游戏运行全程使用本地资源。
 
@@ -46,6 +59,6 @@ python3 tools/bootstrap.py
 
 ## 手机上试玩
 
-将构建好的 APK 传到手机，在 Android 的文件管理器中点开安装。若系统提示，请只对这次使用的安装来源临时授权。安装后桌面名称为「夜巡小队 · 开发版」。包名与早期试玩版不同，两者各自保存进度。
+将构建好的 APK 传到手机，在 Android 的文件管理器中点开安装。若系统提示，请只对这次使用的安装来源临时授权。《夜巡小队》和《铃渡》使用不同包名和签名，可以同时安装。桌面名称带「开发版」。同一游戏后续升级请沿用开发密钥。若系统报告签名冲突，请保留原应用和数据。
 
-真机操作和验收项目见[游戏说明](games/nightwatch/README.md)。项目组织、工具取舍和增加第二款游戏的方法见[架构说明](docs/architecture.md)。
+具体操作和真机复核项目见[夜巡小队说明](games/nightwatch/README.md)和[铃渡说明](games/bellford/README.md)。项目组织、工具取舍和增加新游戏的方法见[架构说明](docs/architecture.md)。

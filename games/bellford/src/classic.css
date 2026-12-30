@@ -1,0 +1,660 @@
+/* The same controls serve both layouts. The classic dock leaves the centre of the field clear. */
+#base,
+#channels,
+#feed,
+.vials,
+#dock .extra {
+  display: none;
+}
+#styleSwitch {
+  top: 22px;
+  right: 291px;
+  font-size: 13px;
+  padding: 7px 11px;
+  border-radius: 15px;
+}
+#hud.practice #styleSwitch {
+  display: none;
+}
+.classic {
+  --brass: linear-gradient(
+    #f4dca2 0,
+    #b99259 7%,
+    #886944 16%,
+    #523925 43%,
+    #34251f 55%,
+    #786045 85%,
+    #c8a56e 96%,
+    #53402a
+  );
+  --navy: linear-gradient(165deg, #183766, #112d55 53%, #10284c);
+  --mount: 0 0 0 1px #32251b, inset 0 1px #f7e0b286, inset 0 -1px #231b1c;
+  --gold: #ffe49a;
+}
+.classic #hud {
+  --left: 235px;
+  --right: 408px;
+  --dock: 108px;
+}
+.classic #hud > * {
+  zoom: 1;
+}
+.classic #base {
+  display: block;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--dock);
+  pointer-events: auto;
+  background:
+    linear-gradient(#1e1914 0, #f3dbad 1px, #b19872 2px, #52412f 3px, #241b19 5px, transparent 6px),
+    linear-gradient(0deg, #322620, #796147 2px, #473326 24px, #dac493 26px, #372b22 28px, transparent 28px),
+    var(--navy);
+  box-shadow: 0 -1px 6px #120b0580;
+}
+.classic #stats {
+  top: auto;
+  left: 5px;
+  bottom: 29px;
+  width: calc(var(--left) - 9px);
+  height: calc(var(--dock) - 36px);
+  padding: 4px;
+  gap: 6px;
+  border: 1px solid #bfa675;
+  border-radius: 1px;
+  background: linear-gradient(145deg, #27486e, #14253b 40%, #273e5d);
+  box-shadow: var(--mount);
+}
+.classic .avatar {
+  border-radius: 0;
+  width: 57px;
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #85bdd3, #334e73 68%, #1d2a37);
+  border: 1px solid #e3c382;
+  box-shadow: var(--mount);
+}
+.classic .avatar img {
+  clip-path: none;
+  transform: scale(1.75) translateY(3%);
+}
+.classic .avatar i {
+  border-radius: 3px;
+  bottom: 0;
+  right: 0;
+  background: #0f203b;
+  line-height: 15px;
+  width: auto;
+  padding: 0 4px;
+  font:
+    bold 12px Georgia,
+    serif;
+}
+.classic .vials {
+  display: flex;
+  gap: 5px;
+  height: 96%;
+  padding: 2px;
+}
+.vials i {
+  display: grid;
+  align-items: end;
+  width: 11px;
+  border: 1px solid #bc9d65;
+  background: #181522;
+  box-shadow:
+    0 1px #211611,
+    0 2px #c9a878,
+    0 -1px #17120d,
+    0 -2px #cfb681;
+  position: relative;
+}
+.vials b {
+  background: linear-gradient(90deg, #831e15, #ff8662 26%, #e93726 57%, #822218);
+  box-shadow: inset 0 1px #fedabc;
+}
+.vials i + i b {
+  background: linear-gradient(90deg, #0b369a, #86cbff 26%, #256ee1 57%, #14275d);
+}
+.classic .bars {
+  width: auto;
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.classic .bars .between {
+  display: block;
+  min-width: 0;
+}
+.classic #name {
+  display: block;
+  font: 600 14px var(--song);
+  letter-spacing: 0.06em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #ffe8ac;
+}
+.classic #coins {
+  gap: 3px;
+  font-size: 11px;
+  margin-top: 2px;
+}
+.classic #coins svg {
+  width: 13px;
+  height: 13px;
+}
+.classic #stats .meter {
+  margin: 0;
+  height: 15px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.classic #stats #life {
+  display: none;
+}
+.classic #stats #hp {
+  text-align: left;
+  color: #fff0d4;
+}
+.classic #stats #hp:before {
+  content: '生命　';
+  color: #ffab90;
+}
+.classic #stats .xp {
+  background: #0a192a;
+  height: 4px;
+  box-shadow: 0 0 0 1px #645342;
+}
+.classic #exp {
+  background: linear-gradient(#fff2ac, #d19038);
+}
+.classic #feed {
+  display: block;
+  left: var(--left);
+  right: var(--right);
+  bottom: 29px;
+  height: calc(var(--dock) - 36px);
+  overflow: auto;
+  background:
+    repeating-linear-gradient(0deg, #aec0f303 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, #122c55, #193967 47%, #142f5a);
+  border: 1px solid #ae9262;
+  box-shadow:
+    inset 0 2px 9px #061229bf,
+    0 0 0 1px #201b18;
+  font-size: 12px;
+  line-height: 16px;
+  scrollbar-color: #bc9a62 #122440;
+  scrollbar-width: thin;
+  padding: 3px 5px;
+  text-shadow: 1px 1px 1px #07101d;
+}
+#feed[data-group='tales'] [data-group='hunt'],
+#feed[data-group='hunt'] [data-group='tales'] {
+  display: none;
+}
+.classic :is(#careerNav, #dock, #channels) {
+  display: flex;
+  bottom: 2px;
+  top: auto;
+  gap: 1px;
+  flex-direction: row;
+}
+.classic #careerNav {
+  left: 4px;
+}
+.classic #channels {
+  left: var(--left);
+}
+.classic #dock {
+  right: 201px;
+}
+.classic :is(#careerNav, #channels, #dock) button,
+.classic #hud :is(#styleSwitch, #menu, #help, #toggle) {
+  font-size: 12px;
+  color: #ffe9bc;
+  border-radius: 1px;
+  padding: 0 11px;
+  background: var(--brass);
+  height: 23px;
+  min-width: 30px;
+  border: 1px solid #91724b;
+  box-shadow: var(--mount);
+  text-shadow: 1px 1px 1px #180d08;
+  letter-spacing: 0.03em;
+  gap: 2px;
+}
+.classic #careerNav button {
+  width: 113px;
+  padding: 0 6px;
+}
+.classic #channels button {
+  padding: 0 9px;
+}
+.classic #channels button.chosen,
+.classic #careerNav button.ready {
+  background: linear-gradient(#465a78, #1b3253);
+  color: #fff0b5;
+}
+.classic #hud :is(#styleSwitch, #menu, #help, #toggle) {
+  top: auto;
+  bottom: 2px;
+  width: auto;
+  padding: 0 5px;
+  left: auto;
+}
+.classic #hud #menu {
+  right: 4px;
+}
+.classic #hud #toggle {
+  right: 35px;
+}
+.classic #hud #help {
+  right: 66px;
+  width: 75px;
+}
+.classic #hud #styleSwitch {
+  right: 142px;
+  width: 58px;
+}
+.classic #dock svg {
+  display: none;
+}
+.classic #dock .extra {
+  display: flex;
+}
+.classic #careerNav kbd,
+.classic #help kbd {
+  border: none;
+  color: #fdd179;
+  background: none;
+  padding: 0;
+  min-width: 14px;
+}
+.classic #hud #menu svg,
+.classic #hud #toggle svg {
+  width: 16px;
+  height: 16px;
+}
+.classic #skills {
+  inset: auto 4px 29px auto;
+  width: calc(var(--right) - 8px);
+  height: calc(var(--dock) - 36px);
+  transform: none;
+  justify-content: center;
+  gap: 3px;
+  padding: 21px 2px 2px;
+  border: 1px solid #c0a977;
+  background: linear-gradient(110deg, #38332d, #1d2b42, #38332d);
+  border-radius: 0;
+  box-shadow: var(--mount);
+}
+.classic #abilityBar {
+  gap: 3px;
+  margin-right: 1px;
+  padding-right: 5px;
+  border-color: #bd9c66;
+}
+.classic #skills .skill {
+  border: 1px solid #b69a69;
+  width: 41px;
+  height: 45px;
+  min-width: 0;
+  border-radius: 2px;
+  box-shadow: var(--mount);
+  background: radial-gradient(ellipse at 45% 36%, #486181, #182840 62%, #0f1826 100%);
+  padding: 1px 0 8px;
+}
+.classic .skill kbd {
+  bottom: -1px;
+  border: none;
+  color: #ffe5a6;
+  padding: 0 2px;
+  background: #171c28eb;
+  line-height: 12px;
+  border-radius: 1px;
+  font-size: 11px;
+  min-width: 12px;
+}
+.classic .skill b {
+  display: none;
+}
+.classic .skill span {
+  font-size: 15px;
+  background: #0d152bcf;
+  border-radius: 1px;
+}
+.classic .skill svg {
+  width: 31px;
+  height: 31px;
+}
+.classic #energyBar {
+  inset: 3px 4px auto;
+  height: 14px;
+  line-height: 14px;
+  background: #09182c;
+  border-radius: 0;
+  box-shadow: 0 0 0 1px #958258;
+}
+.classic #energy {
+  background: linear-gradient(#5a9cec, #2459a5 44%, #164582);
+}
+.classic #quest {
+  inset: 10px auto auto 10px;
+  padding: 4px 29px 5px 9px;
+  font-size: 12px;
+  line-height: 1.52;
+  background: linear-gradient(90deg, #0a1424aa, #14243977 72%, transparent);
+  border-left: 2px solid #d8b97b;
+}
+.classic #quest strong {
+  font-size: 14px;
+}
+.classic #quest small {
+  font-size: 12px;
+}
+.classic #mini {
+  top: 7px;
+  right: 7px;
+  border: 3px ridge #cfa675;
+  border-radius: 2px;
+  background: #372822;
+  box-shadow:
+    0 0 0 1px #352715,
+    0 3px 8px #0006;
+}
+.classic #mini canvas {
+  width: clamp(89px, 7.8vw, 127px);
+  height: clamp(89px, 7.8vw, 127px);
+  border: 1px solid #2b2820;
+  border-radius: 0;
+  outline: 0;
+}
+.classic #mini b {
+  margin: 0;
+  width: 100%;
+  background: var(--navy);
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-radius: 0;
+  padding: 3px 0;
+  color: #fff0b5;
+}
+.classic #prompt {
+  bottom: calc(var(--dock) + 14px);
+  background: var(--navy);
+  font-size: 13px;
+  padding: 6px 12px;
+  letter-spacing: 1px;
+  border-radius: 3px;
+}
+.classic #notice {
+  bottom: 151px;
+}
+.classic #notice div {
+  background: #0c213de8;
+  border-radius: 3px;
+}
+.classic #hud .banner {
+  background: linear-gradient(90deg, transparent, #1728499e, transparent);
+}
+.classic #hud.practice :is(#base, #channels, #feed, #styleSwitch) {
+  display: none;
+}
+.classic #hud.practice #skills {
+  right: 50%;
+  transform: translateX(50%);
+}
+.classic .panel:not(.academy-panel, .fair) {
+  background: linear-gradient(142deg, #25456d, #142e54 55%, #102745);
+  border: 3px ridge #cfa977;
+  border-radius: 4px;
+  box-shadow:
+    0 12px 50px #0008,
+    inset 0 0 0 2px #122338,
+    inset 0 0 0 3px #efdaa342;
+}
+.classic .panel :is(.item, .quote, input) {
+  background: #081f3d80;
+}
+.classic .panel .small,
+.classic .panel .outline {
+  background: #294873;
+  border-radius: 3px;
+}
+.classic .panel .selected {
+  background: #495476;
+}
+.classic .panel small,
+.classic .panel .dim {
+  color: #c3d5e5;
+}
+.classic .panel .primary {
+  border-radius: 3px;
+  color: #422710;
+}
+.classic .panel .close {
+  border-radius: 2px;
+}
+.panel.atlas {
+  width: min(1000px, 96vw, calc(114vh + 35px));
+}
+.route-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 177px;
+  gap: 12px;
+  align-items: center;
+}
+.route-map aside,
+.codex aside {
+  display: grid;
+  gap: 4px;
+  align-self: stretch;
+}
+.stop,
+.specimen {
+  justify-content: space-between;
+  background: #071e3488;
+  border: 1px solid #c6b3834d;
+  padding: 3px 12px;
+  color: #ffedc5;
+  font-size: 14px;
+}
+.stop {
+  display: grid;
+  text-align: left;
+  grid-template-columns: 1fr auto;
+  gap: 1px;
+}
+.stop span {
+  color: #ffdc86;
+  font-size: 11px;
+}
+.stop small {
+  grid-column: 1/-1;
+  font-size: 12px;
+}
+.stop.here,
+.specimen.picked {
+  border-color: #dab675;
+  background: linear-gradient(105deg, #7e5f3b9c, #592f1880);
+}
+.atlas .between {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.atlas .between small {
+  margin-right: auto;
+}
+.panel.field-guide {
+  width: min(755px, 94vw);
+}
+.codex {
+  display: grid;
+  grid-template-columns: 157px minmax(0, 1fr);
+  gap: 24px;
+}
+.specimen {
+  font-size: 14px;
+  padding: 5px 11px;
+}
+.specimen i {
+  font-style: normal;
+  color: var(--gold);
+  font-size: 12px;
+}
+.codex header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.codex header h3 {
+  font-size: 24px;
+  margin: 8px 0;
+}
+.codex header img {
+  width: 42%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 5px #00192c91);
+  background: radial-gradient(#a8d2dd52, transparent 70%);
+}
+.letter {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.letter p {
+  margin: 5px 0;
+  font-family: var(--song);
+  font-size: 16px;
+}
+@media (max-width: 1080px) {
+  .classic #hud {
+    --right: 352px;
+    --left: 215px;
+  }
+  .classic #skills .skill {
+    width: 34px;
+  }
+  .classic #careerNav button {
+    width: 104px;
+  }
+  .classic #dock button {
+    padding: 0 7px;
+  }
+  #styleSwitch {
+    right: 245px;
+    top: 65px;
+  }
+}
+@media (max-width: 875px) {
+  .classic #channels {
+    display: none;
+  }
+  .classic #hud {
+    --left: 172px;
+    --right: 320px;
+  }
+  .classic #skills .skill {
+    width: 30px;
+  }
+  .classic #skills .skill svg {
+    width: 26px;
+  }
+  .classic #stats {
+    gap: 3px;
+  }
+  .classic #stats #hp:before {
+    content: '';
+  }
+  .classic .avatar {
+    width: 45px;
+  }
+  .classic #dock button {
+    padding: 0 4px;
+  }
+  .classic #hud #help {
+    display: none;
+  }
+  .classic #hud #styleSwitch {
+    right: 67px;
+  }
+  .classic #dock {
+    right: 126px;
+  }
+  .route-map {
+    grid-template-columns: 1fr;
+  }
+  .route-map aside {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .classic #feed,
+  .classic #careerNav,
+  .classic #hud #toggle {
+    display: none;
+  }
+  .classic #hud #styleSwitch {
+    right: 35px;
+  }
+  .classic #dock {
+    right: 94px;
+  }
+  .classic #hud {
+    --right: calc(100% - 171px);
+  }
+  .classic #hud.practice #skills {
+    min-width: min(350px, 98vw);
+  }
+  .classic #mini {
+    zoom: 0.78;
+  }
+  .codex {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .codex aside {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .specimen {
+    padding: 5px 7px;
+    font-size: 12px;
+  }
+  #styleSwitch {
+    right: 130px;
+  }
+}
+@media (max-width: 485px) {
+  .classic #hud {
+    --left: 112px;
+    --right: calc(100% - 110px);
+  }
+  .classic #stats .vials,
+  .classic #stats .avatar {
+    display: none;
+  }
+  .classic #skills .skill {
+    width: 25px;
+    height: 40px;
+  }
+  .classic #skills .skill svg {
+    width: 22px;
+  }
+  .classic #skills .skill kbd {
+    font-size: 9px;
+  }
+  .classic #abilityBar,
+  .classic #skills {
+    gap: 1px;
+  }
+  .classic #dock button {
+    font-size: 11px;
+    padding: 0 3px;
+  }
+}
